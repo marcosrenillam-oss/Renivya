@@ -56,8 +56,16 @@
     </script>
     <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#191613" media="(prefers-color-scheme: dark)" />
-    <meta name="description" content="RENIVYA — Inteligencia informativa global" />
+    <!--og-->
+    <meta name="description" content="Las noticias de tu país y del mundo, contrastadas entre periódicos." />
+    <meta property="og:site_name" content="RENIVYA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="RENIVYA — Inteligencia informativa global" />
+    <meta property="og:description" content="Las noticias de tu país y del mundo, contrastadas entre periódicos." />
+    <meta property="og:image" content="/icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
     <title>RENIVYA — Inteligencia informativa global</title>
+    <!--/og-->
     <script>
       // Aplica el tema antes del primer pintado para evitar parpadeo.
       (function () {
@@ -65,6 +73,7 @@
           var t = localStorage.getItem('renivya:theme') || 'system';
           var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
           if (dark) document.documentElement.classList.add('dark');
+          if (t === 'sepia') document.documentElement.classList.add('theme-sepia');
           var size = localStorage.getItem('renivya:text-size');
           if (size) document.documentElement.classList.add('text-size-' + size);
         } catch (e) {}

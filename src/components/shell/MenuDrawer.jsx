@@ -96,8 +96,12 @@ export default function MenuDrawer({ open, onClose }) {
             <div className="mx-6 mt-4 rule-thick" />
             <ul className="px-6">{MORE.map((it, i) => item(it, i + MAIN.length, false))}</ul>
             <div className="flex-1" />
+            <p className="flex flex-wrap gap-x-4 gap-y-1 px-6 pt-8 text-[12.5px]">
+              <NavLink to="/about" onClick={onClose} className="underline decoration-foreground/30 underline-offset-2">{t('nav.about')}</NavLink>
+              <NavLink to="/legal" onClick={onClose} className="underline decoration-foreground/30 underline-offset-2">{t('nav.legal')}</NavLink>
+            </p>
             {meta?.generated_at && (
-              <p className="px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-8 text-[12px] italic text-muted-foreground">{t('nav.updated', { time: formatRelativeTime(meta.generated_at) })}</p>
+              <p className="px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2 text-[12px] italic text-muted-foreground">{t('nav.updated', { time: formatRelativeTime(meta.generated_at) })}</p>
             )}
           </motion.nav>
         </div>

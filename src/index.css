@@ -4,6 +4,28 @@
 @tailwind utilities;
 
 @layer base {
+  /* MODO SEPIA — papel antiguo amarillento y tinta parda, para leer con luz cálida */
+  :root.theme-sepia {
+    --background: 37 36% 88%;
+    --foreground: 24 30% 13%;
+    --card: 37 38% 90%;
+    --card-foreground: 24 30% 13%;
+    --popover: 37 38% 90%;
+    --popover-foreground: 24 30% 13%;
+    --primary: 24 30% 13%;
+    --primary-foreground: 37 36% 88%;
+    --secondary: 36 26% 81%;
+    --secondary-foreground: 24 30% 13%;
+    --muted: 36 26% 81%;
+    --muted-foreground: 28 18% 31%;
+    --accent: 26 22% 30%;
+    --accent-foreground: 37 36% 88%;
+    --destructive: 356 70% 36%;
+    --destructive-foreground: 40 42% 96%;
+    --border: 34 22% 72%;
+    --input: 34 22% 68%;
+    --ring: 24 30% 13%;
+  }
   /* MODO CLARO — marfil cálido, tinta oscura, terracota + cian mineral */
   :root {
     --background: 45 20% 97%;

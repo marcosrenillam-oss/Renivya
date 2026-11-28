@@ -22,6 +22,8 @@ const SearchPage = lazy(() => import('@/pages/Search'))
 const SavedStories = lazy(() => import('@/pages/SavedStories'))
 const Profile = lazy(() => import('@/pages/Profile'))
 const Status = lazy(() => import('@/pages/Status'))
+const About = lazy(() => import('@/pages/About'))
+const Legal = lazy(() => import('@/pages/Legal'))
 
 /** Redirección que conserva la consulta (?c=...). */
 function KeepQuery({ to }) {
@@ -59,6 +61,8 @@ const AppRoutes = () => {
         <Route path="/profile" element={page(<Profile />)} />
         <Route path="/analytics" element={<Navigate to="/status" replace />} />
         <Route path="/status" element={page(<Status />, true)} />
+        <Route path="/about" element={page(<About />, true)} />
+        <Route path="/legal" element={page(<Legal />, true)} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>

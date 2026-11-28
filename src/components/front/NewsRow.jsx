@@ -6,6 +6,7 @@ import { getCategoryLabel } from '@/lib/categories'
 import { formatRelativeTime } from '@/lib/format'
 import { getStoryImage } from '@/lib/storyImage'
 import { sourceNames } from '@/components/front/storyText'
+import { useIsRead } from '@/lib/preferences'
 
 /** Foto real de la noticia (o nada): nunca una imagen inventada. */
 export function StoryPhoto({ story, className, eager = false, transition = false }) {
@@ -42,6 +43,7 @@ export function StoryPhoto({ story, className, eager = false, transition = false
  * derecha. Las noticias se separan con la raya negra (la pone la lista).
  */
 export default function NewsRow({ story, showCategory = true, summary = true }) {
+  const read = useIsRead(story.id)
   const { t } = useI18n()
   const navigate = useNavigate()
   const first = sourceNames(story)[0]
@@ -51,7 +53,7 @@ export default function NewsRow({ story, showCategory = true, summary = true }) 
         {showCategory && (
           <p className={story.is_breaking ? 'kicker !text-destructive' : 'kicker'}>{story.is_breaking ? t('home.breaking') : getCategoryLabel(story.category, t)}</p>
         )}
-        <h3 className="mt-1 font-display text-[19px] font-bold leading-[1.15] text-foreground">{story.title}</h3>
+        <h3 className={`mt-1 font-display text-[19px] font-bold leading-[1.15] ${read ? 'text-foreground/45' : 'text-foreground'}`}>{story.title}</h3>
         {summary && story.summary && <p className="mt-1.5 line-clamp-2 font-serif-text text-[14px] leading-snug text-foreground/75">{story.summary}</p>}
         <p className="mt-1.5 text-[11.5px] italic text-muted-foreground">
           {first && <span>{first}</span>}

@@ -46,3 +46,19 @@ export function useTopics() {
     markSeen: (term) => followedTopics.set((list) => list.map((x) => (key(x.term) === key(term) ? { ...x, seen: new Date().toISOString() } : x))),
   }
 }
+
+/** Noticias ya leídas (las 800 últimas): en las listas salen en gris para ver qué es nuevo. */
+export const readStories = createLocalStore('renivya:read', {})
+
+export function markRead(id) {
+  if (!id || readStories.get()[id]) return
+  readStories.set((m) => {
+    const entries = Object.entries({ ...m, [id]: Date.now() })
+    return Object.fromEntries(entries.sort((a, b) => b[1] - a[1]).slice(0, 800))
+  })
+}
+
+export function useIsRead(id) {
+  const map = readStories.use()
+  return Boolean(id && map[id])
+}

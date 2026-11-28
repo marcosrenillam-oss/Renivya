@@ -48,6 +48,21 @@ jobs:
         run: node scripts/cluster-report.mjs public/data/snapshot.json
         continue-on-error: true
       - run: npm run build
+      # Cuando cambia el código (no en las actualizaciones de noticias): se abre la app en un
+      # iPhone simulado y se recorren todas las pantallas. Si alguna falla, no se publica.
+      - name: Prueba de pantallas
+        if: github.event_name == 'push'
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/smoke-test.mjs
+      - name: Capturas de la prueba
+        if: always() && github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: smoke
+          retention-days: 7
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

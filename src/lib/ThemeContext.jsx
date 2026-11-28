@@ -6,7 +6,7 @@ const ThemeContext = createContext(null)
 function readStoredTheme() {
   try {
     const value = window.localStorage.getItem(STORAGE_KEY)
-    return value === 'light' || value === 'dark' || value === 'system' ? value : 'system'
+    return ['light', 'dark', 'sepia', 'system'].includes(value) ? value : 'system'
   } catch {
     return 'system'
   }
@@ -32,7 +32,11 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', resolvedTheme === 'dark')
-    document.documentElement.style.colorScheme = resolvedTheme
+    document.documentElement.classList.toggle('theme-sepia', resolvedTheme === 'sepia')
+    document.documentElement.style.colorScheme = resolvedTheme === 'dark' ? 'dark' : 'light'
+    // Barra de estado del navegador del color del papel.
+    const bar = { light: '#F7F6F2', dark: '#191613', sepia: '#E9DFCF' }[resolvedTheme]
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bar))
   }, [resolvedTheme])
 
   const setTheme = useCallback((next) => {

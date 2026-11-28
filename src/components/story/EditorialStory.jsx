@@ -1,3 +1,4 @@
+import { pullQuote as quoteOf } from '@/components/front/storyText'
 import { AlertCircle, CheckCircle2, CircleDashed, HelpCircle, Info } from 'lucide-react'
 import StorySection from '@/components/story/StorySection'
 import { useI18n } from '@/lib/i18n/I18nContext'
@@ -20,10 +21,9 @@ function SourcesCaption({ sources }) {
 }
 
 /** Cita destacada: la primera frase entre comillas del texto (sin inventar nada). */
-function pullQuote(story) {
-  const text = (story.body || []).slice(1).join(' ') || (story.body || [])[0] || ''
-  const m = text.match(/[«“"]([^«»“”"]{30,180})[»”"]/)
-  return m ? `«${m[1].trim()}»` : null
+const pullQuote = (story) => {
+  const q = quoteOf(story)
+  return q ? `«${q}»` : null
 }
 
 /** Pieza editorial completa con trazabilidad por párrafo, hechos y contraste entre fuentes. */

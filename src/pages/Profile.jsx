@@ -42,7 +42,7 @@ function Group({ title, children }) {
 
 function Segmented({ options, value, onChange }) {
   return (
-    <div className="flex border border-foreground">
+    <div className={cn('border border-foreground', options.length > 3 ? 'grid grid-cols-2 gap-px bg-foreground' : 'flex')}>
       {options.map((o) => (
         <button
           key={o.value}
@@ -51,7 +51,7 @@ function Segmented({ options, value, onChange }) {
             haptic()
             onChange(o.value)
           }}
-          className={cn('flex-1 py-2 text-[13px] font-semibold uppercase tracking-[0.1em] transition', value === o.value ? 'bg-foreground text-background' : 'text-muted-foreground')}
+          className={cn('min-h-[40px] flex-1 py-2 text-[13px] font-semibold uppercase tracking-[0.1em] transition', value === o.value ? 'bg-foreground text-background' : 'bg-background text-muted-foreground')}
         >
           {o.label}
         </button>
@@ -142,6 +142,7 @@ export default function Profile() {
             <Segmented
               options={[
                 { value: 'light', label: t('profile.themeLight') },
+                { value: 'sepia', label: t('profile.themeSepia') },
                 { value: 'dark', label: t('profile.themeDark') },
                 { value: 'system', label: t('profile.themeSystem') },
               ]}
@@ -225,6 +226,10 @@ export default function Profile() {
 
       <div className="space-y-1 pb-4 text-center text-[12px] text-muted-foreground">
         <p>{t('profile.storage')}</p>
+        <p className="space-x-3 pt-1">
+          <Link to="/about" className="underline underline-offset-2">{t('nav.about')}</Link>
+          <Link to="/legal" className="underline underline-offset-2">{t('nav.legal')}</Link>
+        </p>
         {meta?.generated_at && <p>{t('profile.updated', { time: formatRelativeTime(meta.generated_at) })}</p>}
       </div>
     </div>

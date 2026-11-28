@@ -11,6 +11,12 @@ import { getHeadline as getHeadlineText } from '@/lib/headline'
 import SaveButton from '@/components/story/SaveButton'
 import ListenButton from '@/components/reading/ListenButton'
 import ClippingButton from '@/components/reading/ClippingButton'
+import ReadingProgress from '@/components/reading/ReadingProgress'
+import { markRead } from '@/lib/preferences'
+import NextStory from '@/components/story/NextStory'
+import StoryMiniMap from '@/components/story/StoryMiniMap'
+import OriginalLinks from '@/components/story/OriginalLinks'
+import { useStoryNeighbors, useStorySwipe } from '@/hooks/useStorySwipe'
 import SourceRow from '@/components/story/SourceRow'
 import StoryBreakdown from '@/components/story/StoryBreakdown'
 import { StoryPhoto } from '@/components/front/NewsRow'
@@ -25,7 +31,7 @@ import { formatDateTime, readingMinutes } from '@/lib/format'
 import { getStoryImage } from '@/lib/storyImage'
 import { FollowButton, HeadlinesCompare, KnowBox, RelatedStories, UpdatedLine } from '@/components/story/StoryExtras'
 import { useFollowing } from '@/lib/follow'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { getLanguageName } from '@/lib/languages'
 import { contentLanguage, storyInLocale } from '../../engine/translation.js'
 import { useI18n } from '@/lib/i18n/I18nContext'
@@ -64,8 +70,13 @@ export default function StoryDetail() {
   const storyQ = useQuery({ queryKey: queryKeys.story(id), queryFn: () => getStory(id), retry: false })
   const { markSeen } = useFollowing()
   useEffect(() => {
-    if (storyQ.data) markSeen(storyQ.data)
+    if (!storyQ.data) return
+    markSeen(storyQ.data)
+    markRead(storyQ.data.id)
   }, [storyQ.data, markSeen])
+  const articleRef = useRef(null)
+  const neighbors = useStoryNeighbors(id)
+  useStorySwipe(articleRef, neighbors)
   const sourcesQ = useQuery({ queryKey: queryKeys.storySources(id), queryFn: () => listStorySources(id), enabled: storyQ.isSuccess })
   const updatesQ = useQuery({ queryKey: queryKeys.storyUpdates(id), queryFn: () => listStoryUpdates(id), enabled: storyQ.isSuccess })
   const mediaQ = useQuery({ queryKey: queryKeys.storyMedia(id), queryFn: () => listStoryMedia(id), enabled: storyQ.isSuccess })
@@ -99,7 +110,8 @@ export default function StoryDetail() {
   const minutes = readingMinutes(story.summary, story.body)
 
   async function onShare() {
-    const url = window.location.href
+    // La página de la noticia con vista previa (titular, entradilla y foto) para el chat.
+    const url = `${window.location.origin}${import.meta.env.BASE_URL}story/${story.id}/`
     try {
       if (navigator.share) await navigator.share({ title: story.title, url })
       else {
@@ -112,7 +124,9 @@ export default function StoryDetail() {
   }
 
   return (
-    <article className="relative mx-auto max-w-6xl">
+    <>
+    <ReadingProgress targetRef={articleRef} minutes={minutes} />
+    <article ref={articleRef} className="relative mx-auto max-w-6xl">
       <header className="safe-x mx-auto max-w-3xl pt-2">
         <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))} className="mb-3 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -164,6 +178,7 @@ export default function StoryDetail() {
         </div>
 
         <StoryBreakdown story={story} className="mt-4" />
+        <OriginalLinks story={story} />
         <KnowBox story={story} />
 
         {isTranslated && (
@@ -200,9 +215,12 @@ export default function StoryDetail() {
         </div>
 
         <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
+          <StoryMiniMap story={story} />
           <RelatedStories story={story} />
+          <NextStory story={neighbors.next} />
         </aside>
       </div>
     </article>
+    </>
   )
 }

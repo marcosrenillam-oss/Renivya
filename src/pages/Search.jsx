@@ -73,7 +73,7 @@ export default function SearchPage() {
           className="h-14 w-full bg-transparent pl-8 pr-9 font-display text-[21px] placeholder:font-serif-text placeholder:text-[16px] placeholder:italic placeholder:text-muted-foreground focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {input && (
-          <button onClick={() => setInput('')} aria-label={t('common.close')} className="absolute right-0 top-1/2 -translate-y-1/2 p-1.5 text-muted-foreground hover:text-foreground">
+          <button onClick={() => setInput('')} aria-label={t('common.close')} className="absolute -right-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted-foreground hover:text-foreground">
             <X className="h-5 w-5" />
           </button>
         )}

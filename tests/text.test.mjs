@@ -36,3 +36,11 @@ test('una sola tarjeta por noticia: titulares casi iguales del mismo día se jun
   assert.deepEqual(list.map((s) => s.id), ['a', 'c'])
   assert.deepEqual(list[0].duplicates, ['b'])
 })
+
+test('tipografía de imprenta: comillas, rayas y puntos suspensivos', async () => {
+  const { typographize } = await import('../engine/typography.js')
+  assert.equal(typographize('Dijo "basta" y se fue...', 'es'), 'Dijo «basta» y se fue…')
+  assert.equal(typographize('El acuerdo - firmado ayer - entra en vigor', 'es'), 'El acuerdo — firmado ayer — entra en vigor')
+  assert.equal(typographize('He said "enough" - it\'s over', 'en'), 'He said “enough” – it’s over')
+  assert.equal(typographize('Un "solo', 'es'), 'Un "solo')
+})

@@ -78,7 +78,7 @@ export default function WorldGlobe({ countries = [], selected, onSelect, focus =
           </span>
         ))}
       </div>
-      <p className="type-caption pointer-events-none absolute bottom-2 left-1/2 w-full -translate-x-1/2 px-4 text-center text-muted-foreground/80">{t('world.dragHint')}</p>
+      <p className="pointer-events-none text-[11px] italic absolute bottom-2 left-1/2 w-full -translate-x-1/2 px-4 text-center text-muted-foreground/80">{t('world.dragHint')}</p>
     </div>
   )
 }

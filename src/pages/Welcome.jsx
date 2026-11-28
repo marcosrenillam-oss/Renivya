@@ -187,7 +187,7 @@ export default function Welcome() {
                 <Field label={t('auth.password')} hint={t('auth.passwordHint')} error={errors.password}>
                   <div className="relative">
                     <input className={cn(inputClass, 'pr-10')} type={showPassword ? 'text' : 'password'} value={form.password} onChange={set('password')} autoComplete="new-password" />
-                    <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-0 top-1/2 -translate-y-1/2 p-1 text-foreground/50" aria-label={t('auth.password')}>
+                    <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute -right-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-foreground/50" aria-label={t('auth.password')}>
                       {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                     </button>
                   </div>

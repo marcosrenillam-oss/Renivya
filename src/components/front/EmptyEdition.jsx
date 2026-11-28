@@ -1,11 +1,11 @@
-import { Newspaper } from 'lucide-react'
+import Notice from '@/components/common/Notice'
+import { useI18n } from '@/lib/i18n/I18nContext'
 
 export default function EmptyEdition({ title, hint }) {
+  const { t } = useI18n()
   return (
-    <div className="safe-x flex flex-col items-center py-16 text-center">
-      <Newspaper className="h-10 w-10 text-muted-foreground/50" strokeWidth={1.3} />
-      <p className="mt-4 max-w-xs font-display text-[19px] font-semibold">{title}</p>
-      {hint && <p className="mt-2 max-w-xs text-[14px] text-muted-foreground">{hint}</p>}
+    <div className="safe-x">
+      <Notice kicker={t('notice.edition')} title={title} body={hint} />
     </div>
   )
 }

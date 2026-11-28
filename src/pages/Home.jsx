@@ -38,7 +38,7 @@ export default function Home() {
         </div>
       ) : isLoading ? (
         <div className="safe-x space-y-4">
-          <div className="skeleton h-[52px] w-full rounded-2xl" />
+          <div className="skeleton h-[52px] w-full" />
           <div className="skeleton mx-auto h-[min(132vw,560px)] w-[82vw] max-w-[380px] rounded-md" />
         </div>
       ) : !stories.length ? (

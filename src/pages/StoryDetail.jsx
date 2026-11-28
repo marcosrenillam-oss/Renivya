@@ -6,6 +6,7 @@ import CategoryChip from '@/components/story/CategoryChip'
 import CountryFlags from '@/components/story/CountryFlags'
 import EditorialStory from '@/components/story/EditorialStory'
 import FeedError from '@/components/story/FeedError'
+import Notice from '@/components/common/Notice'
 import { getHeadline as getHeadlineText } from '@/lib/headline'
 import SaveButton from '@/components/story/SaveButton'
 import ListenButton from '@/components/reading/ListenButton'
@@ -16,7 +17,6 @@ import { StoryPhoto } from '@/components/front/NewsRow'
 import StorySection from '@/components/story/StorySection'
 import StoryStateBadge from '@/components/story/StoryStateBadge'
 import StoryTimeline from '@/components/story/StoryTimeline'
-import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
 import {
   getStory, listStoryMedia, listStorySources, listStoryUpdates, queryKeys,
@@ -30,15 +30,26 @@ import { getLanguageName } from '@/lib/languages'
 import { contentLanguage, storyInLocale } from '../../engine/translation.js'
 import { useI18n } from '@/lib/i18n/I18nContext'
 
+/** Mientras carga: la silueta de la página (antetítulo, titular, entradilla, foto y columnas). */
 function DetailSkeleton() {
   return (
-    <div aria-hidden="true" className="mx-auto max-w-3xl space-y-5 pt-6">
-      <div className="skeleton h-3 w-28" />
-      <div className="skeleton h-12 w-full" />
-      <div className="skeleton h-12 w-3/4" />
-      <div className="skeleton h-5 w-full" />
-      <div className="skeleton h-5 w-5/6" />
-      <div className="skeleton mt-8 h-40 w-full rounded-2xl" />
+    <div aria-hidden="true" className="safe-x mx-auto max-w-3xl pt-8">
+      <div className="rule-thick" />
+      <div className="skeleton mt-2 h-3 w-24" />
+      <div className="skeleton mt-4 h-9 w-full" />
+      <div className="skeleton mt-2 h-9 w-4/5" />
+      <div className="skeleton mt-5 h-4 w-full" />
+      <div className="skeleton mt-2 h-4 w-11/12" />
+      <div className="skeleton mt-6 aspect-[3/2] w-full" />
+      <div className="mt-6 grid grid-cols-2 gap-4">
+        {[0, 1].map((c) => (
+          <div key={c} className="space-y-2">
+            {[100, 96, 100, 88, 94].map((w, i) => (
+              <div key={i} className="skeleton h-3" style={{ width: `${w}%` }} />
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
@@ -63,12 +74,9 @@ export default function StoryDetail() {
   if (storyQ.isError) {
     const notFound = (storyQ.error?.status ?? storyQ.error?.response?.status) === 404
     return (
-      <div className="mx-auto max-w-xl pt-10">
+      <div className="safe-x mx-auto max-w-xl pt-10">
         {notFound ? (
-          <div className="glass-card p-10 text-center">
-            <p className="type-h2 mb-5">{t('story.notFound')}</p>
-            <Button variant="outline" asChild><Link to="/">{t('notFound.home')}</Link></Button>
-          </div>
+          <Notice kicker={t('notice.story')} title={t('story.notFound')} action={t('notFound.home')} to="/" />
         ) : (
           <FeedError onRetry={storyQ.refetch} />
         )}
@@ -80,11 +88,8 @@ export default function StoryDetail() {
   const story = storyInLocale(storyQ.data, locale)
   if (!story) {
     return (
-      <div className="mx-auto max-w-xl pt-10">
-        <div className="glass-card p-10 text-center">
-          <p className="type-h2 mb-5">{t('story.notAvailable')}</p>
-          <Button variant="outline" asChild><Link to="/">{t('notFound.home')}</Link></Button>
-        </div>
+      <div className="safe-x mx-auto max-w-xl pt-10">
+        <Notice kicker={t('notice.story')} title={t('story.notAvailable')} action={t('notFound.home')} to="/" />
       </div>
     )
   }
@@ -158,20 +163,17 @@ export default function StoryDetail() {
           </div>
         </div>
 
+        <StoryBreakdown story={story} className="mt-4" />
         <KnowBox story={story} />
 
         {isTranslated && (
-          <div className="type-small mt-4 flex flex-wrap items-center gap-3 text-muted-foreground">
+          <div className="mt-4 flex flex-wrap items-center gap-2 font-serif-text text-[14px] italic text-muted-foreground">
             <Languages className="h-4 w-4" aria-hidden="true" />
             <span>{t('story.translated', { language: getLanguageName(original, locale).toLowerCase() })}</span>
           </div>
         )}
-        {story.insufficient_info && <p className="type-small mt-4 rounded-xl border border-warning/30 bg-warning/5 p-3 text-muted-foreground">{t('story.insufficient')}</p>}
-        {story.has_corrections && (
-          <p className="type-small mt-4 rounded-xl border p-3 text-muted-foreground">
-            <strong className="text-foreground">{t('story.correction')}</strong>
-          </p>
-        )}
+        {story.insufficient_info && <p className="mt-4 border-l-2 border-foreground pl-3 font-serif-text text-[14px] italic text-muted-foreground">{t('story.insufficient')}</p>}
+        {story.has_corrections && <p className="mt-4 border-l-2 border-destructive pl-3 font-serif-text text-[14px] italic">{t('story.correction')}</p>}
       </header>
 
       <div className="safe-x mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
@@ -198,7 +200,6 @@ export default function StoryDetail() {
         </div>
 
         <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
-          <StoryBreakdown story={story} />
           <RelatedStories story={story} />
         </aside>
       </div>

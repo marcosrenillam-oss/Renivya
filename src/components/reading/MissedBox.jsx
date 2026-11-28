@@ -55,7 +55,7 @@ export default function MissedBox({ stories }) {
               {breaking > 0 && <span className="font-semibold text-destructive"> · {t('world.cardBreaking', { count: breaking })}</span>}
             </p>
           </div>
-          <button type="button" onClick={close} aria-label={t('common.close')} className="-mr-1 p-1 text-muted-foreground">
+          <button type="button" onClick={close} aria-label={t('common.close')} className="-mr-3 -mt-2 flex h-11 w-11 items-center justify-center text-muted-foreground">
             <X className="h-5 w-5" />
           </button>
         </div>

@@ -1,3 +1,4 @@
+import { typographizeStory } from './typography.js'
 // Traducción de historias (es/en). Este módulo es puro: prepara qué traducir y aplica el
 // resultado. La llamada al modelo vive en scripts/translate-stories.mjs (solo en GitHub Actions).
 // Regla: una historia se muestra en un idioma SOLO si su texto está entero en ese idioma
@@ -80,6 +81,11 @@ export function buildTranslation(story, locale, result, meta = {}) {
  * Nunca rellena huecos con el texto original.
  */
 export function storyInLocale(story, locale) {
+  const out = storyInLocaleRaw(story, locale)
+  return out ? typographizeStory(out, locale) : out
+}
+
+function storyInLocaleRaw(story, locale) {
   if (!story) return null
   const why = story.why_it_matters_i18n?.[locale] ?? null
   if (contentLanguage(story) === locale) {

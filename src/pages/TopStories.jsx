@@ -63,7 +63,7 @@ export default function TopStories() {
         </div>
       ) : isLoading ? (
         <div className="safe-x">
-          <div className="skeleton aspect-[16/10] w-full rounded-2xl" />
+          <div className="skeleton aspect-[16/10] w-full" />
         </div>
       ) : !stories.length ? (
         <EmptyEdition title={t('home.empty', { country, language: getLanguageName(locale, locale).toLowerCase() })} hint={t('home.emptyHint')} />

@@ -18,7 +18,7 @@ function heat(w = 0) {
 export default function WorldMap({ countries = [], selected, onSelect, className }) {
   const { t, locale } = useI18n()
   return (
-    <div className={cn('world-map overflow-hidden rounded-2xl border', className)}>
+    <div className={cn('world-map overflow-hidden border-y border-foreground', className)}>
       <MapContainer center={[25, 10]} zoom={2} minZoom={2} maxZoom={6} worldCopyJump scrollWheelZoom className="h-full w-full" style={{ background: 'hsl(var(--surface))' }}>
         <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
         {countries.map((c) => {

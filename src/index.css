@@ -344,7 +344,23 @@
   .rule-double { border-top: 3px double hsl(var(--foreground)); }
   /* Sección: versalitas reales de la letra de texto. */
   .kicker { font-family: var(--font-serif); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; font-variant-caps: all-small-caps; font-feature-settings: "smcp", "c2sc"; color: hsl(var(--muted-foreground)); }
-  .font-display { font-feature-settings: "kern", "liga", "dlig"; }
+  .font-display { font-feature-settings: "kern", "liga", "dlig"; text-wrap: balance; }
+  /* Texto corrido de periódico: justificado con guiones (según el idioma de la página),
+     sin viudas ni huérfanas, cifras de estilo antiguo y comillas colgadas. */
+  .news-body {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+    text-wrap: pretty;
+    font-feature-settings: "kern", "liga", "onum", "pnum";
+    hanging-punctuation: first allow-end;
+    orphans: 2;
+    widows: 2;
+  }
+  .font-serif-text { font-feature-settings: "kern", "liga"; }
+  .tabular-nums { font-feature-settings: "tnum", "lnum"; }
   /* De noche, el texto algo más grueso y con más aire para leer sin cansar. */
   .dark .font-serif-text, .dark .font-serif { font-weight: 420; letter-spacing: 0.005em; }
   .dark .font-display { font-weight: 700; }

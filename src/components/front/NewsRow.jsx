@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { openStory } from '@/lib/storyTransition'
 import { useI18n } from '@/lib/i18n/I18nContext'
@@ -10,18 +10,29 @@ import { sourceNames } from '@/components/front/storyText'
 /** Foto real de la noticia (o nada): nunca una imagen inventada. */
 export function StoryPhoto({ story, className, eager = false, transition = false }) {
   const [ok, setOk] = useState(true)
+  const [loaded, setLoaded] = useState(false)
+  const ref = useRef(null)
   const img = getStoryImage(story)
+  // Las que ya están en caché llegan "completas" antes del onLoad: se muestran sin esperar.
+  useLayoutEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth) setLoaded(true)
+  }, [img?.url])
   if (!img || !ok) return null
+  // Aparece de borrosa a nítida (sin fundido en la transición entre pantallas).
+  const fade = transition ? {} : { opacity: loaded ? 1 : 0, filter: loaded ? 'none' : 'blur(10px)', transition: 'opacity .45s ease, filter .6s ease' }
   return (
     <img
+      ref={ref}
       src={img.url}
       alt={img.alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       referrerPolicy="no-referrer"
+      onLoad={() => setLoaded(true)}
       onError={() => setOk(false)}
       className={className}
-      {...(transition ? { 'data-vt': 'story-photo', style: { viewTransitionName: 'story-photo' } } : {})}
+      style={{ ...fade, ...(transition ? { viewTransitionName: 'story-photo' } : {}) }}
+      {...(transition ? { 'data-vt': 'story-photo' } : {})}
     />
   )
 }

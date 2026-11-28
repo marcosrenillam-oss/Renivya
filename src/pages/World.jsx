@@ -101,7 +101,7 @@ export default function World() {
                 </div>
               ) : (
                 <div className="safe-x">
-                  <WorldMap countries={report.countries} selected={selected} onSelect={select} className="h-[360px] w-full overflow-hidden rounded-2xl" />
+                  <WorldMap countries={report.countries} selected={selected} onSelect={select} className="h-[360px] w-full overflow-hidden" />
                 </div>
               )}
             </Suspense>
@@ -162,7 +162,7 @@ export default function World() {
                 </h2>
               )}
               {isLoading ? (
-                <div className="skeleton aspect-[16/10] w-full rounded-2xl" />
+                <div className="skeleton aspect-[16/10] w-full" />
               ) : visible.length ? (
                 <>
                   <div className="border-t border-foreground">

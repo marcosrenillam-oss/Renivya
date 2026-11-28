@@ -45,7 +45,7 @@ export default function CountryCard({ country, top = null, empty = false, onClos
               ))}
             </p>
           </div>
-          <button type="button" onClick={onClose} aria-label={t('world.clear')} className="-mr-1 rounded-full p-1.5 text-muted-foreground hover:text-foreground">
+          <button type="button" onClick={onClose} aria-label={t('world.clear')} className="-mr-3 -mt-2 flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground">
             <X className="h-5 w-5" />
           </button>
         </div>

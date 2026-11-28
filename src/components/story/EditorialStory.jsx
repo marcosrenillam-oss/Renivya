@@ -54,7 +54,7 @@ export default function EditorialStory({ story, hideKeyPoints = false }) {
             <div key={i}>
               <p
                 className={cn(
-                  'font-serif-text text-[1.12rem] leading-[1.68] text-foreground/90 [hyphens:auto]',
+                  'news-body font-serif-text text-[1.12rem] leading-[1.68] text-foreground/90',
                   i === 0 && 'first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-display first-letter:text-[3.6rem] first-letter:font-bold first-letter:leading-[0.8]',
                   i === story.body.length - 1 && 'end-mark'
                 )}

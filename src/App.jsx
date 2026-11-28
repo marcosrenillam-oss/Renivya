@@ -21,7 +21,6 @@ const StoryDetail = lazy(() => import('@/pages/StoryDetail'))
 const SearchPage = lazy(() => import('@/pages/Search'))
 const SavedStories = lazy(() => import('@/pages/SavedStories'))
 const Profile = lazy(() => import('@/pages/Profile'))
-const Analytics = lazy(() => import('@/pages/Analytics'))
 const Status = lazy(() => import('@/pages/Status'))
 
 /** Redirección que conserva la consulta (?c=...). */
@@ -58,7 +57,7 @@ const AppRoutes = () => {
         <Route path="/search" element={page(<SearchPage />, true)} />
         <Route path="/saved" element={page(<SavedStories />, true)} />
         <Route path="/profile" element={page(<Profile />)} />
-        <Route path="/analytics" element={page(<Analytics />, true)} />
+        <Route path="/analytics" element={<Navigate to="/status" replace />} />
         <Route path="/status" element={page(<Status />, true)} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
@@ -90,9 +89,9 @@ function App() {
             </Router>
             <Toaster />
           </QueryClientProvider>
+          {splash && <SplashScreen onDone={done} />}
         </AuthProvider>
       </I18nProvider>
-      {splash && <SplashScreen onDone={done} />}
     </ThemeProvider>
   )
 }

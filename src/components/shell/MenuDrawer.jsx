@@ -20,7 +20,6 @@ const MORE = [
   { to: '/search', key: 'nav.search' },
   { to: '/saved', key: 'nav.saved' },
   { to: '/profile', key: 'nav.profile' },
-  { to: '/analytics', key: 'nav.analytics' },
 ]
 
 /** Menú como índice de periódico: cabecera gótica, secciones entre rayas. */
@@ -80,7 +79,7 @@ export default function MenuDrawer({ open, onClose }) {
             onDragEnd={(_, info) => info.offset.x < -80 && onClose()}
           >
             <div className="flex justify-end px-3 pt-3">
-              <button type="button" onClick={onClose} className="p-2 text-foreground/70" aria-label={t('nav.close')}>
+              <button type="button" onClick={onClose} className="-mr-2 flex h-11 w-11 items-center justify-center text-foreground/70" aria-label={t('nav.close')}>
                 <X className="h-5 w-5" />
               </button>
             </div>

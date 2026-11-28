@@ -73,7 +73,7 @@ export default function SearchDiscovery({ stories = [], onPick }) {
                       <span className="ml-2 text-[12px] font-semibold text-destructive">{fresh === 1 ? t('search.newCountOne') : t('search.newCount', { count: fresh })}</span>
                     )}
                   </button>
-                  <button type="button" onClick={() => toggle(topic.term)} aria-label={t('common.close')} className="p-1 text-muted-foreground">
+                  <button type="button" onClick={() => toggle(topic.term)} aria-label={t('common.close')} className="-mr-3 flex h-11 w-11 items-center justify-center text-muted-foreground">
                     <X className="h-4 w-4" />
                   </button>
                 </li>

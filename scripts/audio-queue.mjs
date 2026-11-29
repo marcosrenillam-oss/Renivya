@@ -31,13 +31,12 @@ async function loadSnapshot() {
     const res = await fetch(process.env.SNAPSHOT_URL, { signal: AbortSignal.timeout(30000) })
     if (res.ok) return res.json()
   }
-  return JSON.parse(readFileSync('public/data/snapshot.json', 'utf8'))
+  return JSON.parse(readFileSync('public/data/app.json', 'utf8'))
 }
 
 const snapshot = await loadSnapshot()
-const stories = (snapshot.entities?.Story || [])
-  .filter((s) => s.status !== 'archived')
-  .sort((a, b) => (b.renivya_score || 0) - (a.renivya_score || 0))
+// app.json ya viene ordenado como la portada (importancia con el paso del tiempo).
+const stories = (snapshot.entities?.Story || []).filter((s) => s.status !== 'archived')
 
 const items = new Map()
 for (const { locale, edition, count } of PLAN) {

@@ -37,7 +37,7 @@ export function rankedVoices(locale) {
     .map((x) => x.v)
 }
 
-let state = { status: 'idle', storyId: null, segments: [], index: 0, rate: 1, voice: null }
+let state = { status: 'idle', mode: 'speech', storyId: null, segments: [], index: 0, rate: 1, voice: null, elapsed: 0, duration: 0 }
 const listeners = new Set()
 const emit = (patch) => {
   state = { ...state, ...patch }
@@ -111,18 +111,88 @@ function highlight(para) {
   if (r.top < 90 || r.bottom > window.innerHeight - 160) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 
+// ---- Grabación con la voz de RENIVYA (audio real: suena también con la pantalla bloqueada) ----
+let audio = null
+const segAt = (time) => {
+  let i = 0
+  state.segments.forEach((s, k) => {
+    if (s.t <= time + 0.05) i = k
+  })
+  return i
+}
+function stopAudio() {
+  if (!audio) return
+  audio.onended = audio.ontimeupdate = audio.onerror = null
+  audio.pause()
+  audio.removeAttribute('src')
+  audio.load()
+}
+
+function mediaSession(meta) {
+  const ms = typeof navigator !== 'undefined' && navigator.mediaSession
+  if (!ms) return
+  try {
+    if (meta) {
+      ms.metadata = new window.MediaMetadata({
+        title: meta.title,
+        artist: 'RENIVYA',
+        album: meta.section || '',
+        artwork: [{ src: `${import.meta.env.BASE_URL}icons/icon-512.png`, sizes: '512x512', type: 'image/png' }],
+      })
+    }
+    ms.setActionHandler('play', () => resume())
+    ms.setActionHandler('pause', () => pause())
+    ms.setActionHandler('previoustrack', () => skip(-1))
+    ms.setActionHandler('nexttrack', () => skip(1))
+  } catch {
+    /* no disponible */
+  }
+}
+
+export function playRecording(storyId, rec, meta = {}) {
+  token++
+  clearTimeout(pauseTimer)
+  if (supported()) window.speechSynthesis.cancel()
+  if (!audio) {
+    audio = new Audio()
+    audio.preload = 'auto'
+    audio.preservesPitch = true
+  }
+  stopAudio()
+  const rate = Number(read(RATE_KEY, '1')) || 1
+  emit({ mode: 'audio', storyId, segments: rec.segments, index: 0, rate, voice: 'RENIVYA', status: 'playing', elapsed: 0, duration: rec.duration || 0 })
+  audio.src = rec.src
+  audio.playbackRate = rate
+  audio.ontimeupdate = () => {
+    const i = segAt(audio.currentTime)
+    if (i !== state.index) highlight(state.segments[i]?.para)
+    emit({ index: i, elapsed: audio.currentTime, duration: audio.duration || state.duration })
+  }
+  audio.onended = () => stop()
+  audio.onerror = () => stop()
+  highlight(rec.segments[0]?.para)
+  mediaSession(meta)
+  const p = audio.play()
+  if (p?.catch) p.catch(() => emit({ status: 'paused' }))
+}
+
 export function play(storyId, segments, loc) {
   if (!supported() || !segments.length) return
   locale = loc
   token++
   clearTimeout(pauseTimer)
   window.speechSynthesis.cancel()
-  emit({ storyId, segments, index: 0, rate: Number(read(RATE_KEY, '1')) || 1, voice: voiceFor()?.name || null })
+  stopAudio()
+  emit({ mode: 'speech', storyId, segments, index: 0, rate: Number(read(RATE_KEY, '1')) || 1, voice: voiceFor()?.name || null, elapsed: 0, duration: 0 })
   speakSegment(0)
 }
 
 export function pause() {
   if (state.status !== 'playing') return
+  if (state.mode === 'audio') {
+    audio?.pause()
+    return emit({ status: 'paused' })
+  }
   token++
   clearTimeout(pauseTimer)
   window.speechSynthesis.cancel() // pausar/reanudar nativo falla en iOS: se retoma desde el párrafo
@@ -130,19 +200,33 @@ export function pause() {
 }
 
 export function resume() {
-  if (state.status === 'paused') speakSegment(state.index)
+  if (state.status !== 'paused') return
+  if (state.mode === 'audio') {
+    audio?.play()?.catch?.(() => {})
+    return emit({ status: 'playing' })
+  }
+  speakSegment(state.index)
 }
 
 export function stop() {
   token++
   clearTimeout(pauseTimer)
   if (supported()) window.speechSynthesis.cancel()
+  stopAudio()
   highlight(null)
-  emit({ status: 'idle', storyId: null, segments: [], index: 0 })
+  emit({ status: 'idle', mode: 'speech', storyId: null, segments: [], index: 0, elapsed: 0, duration: 0 })
 }
 
 export function skip(delta) {
   const i = Math.max(0, Math.min(state.segments.length - 1, state.index + delta))
+  if (state.mode === 'audio') {
+    if (!audio) return
+    // Atrás al principio de la parte actual si ya lleva un rato sonando, como en los podcasts.
+    const target = delta < 0 && audio.currentTime - state.segments[state.index].t > 2.5 ? state.index : i
+    audio.currentTime = state.segments[target].t + 0.01
+    highlight(state.segments[target].para)
+    return emit({ index: target })
+  }
   token++
   clearTimeout(pauseTimer)
   window.speechSynthesis.cancel()
@@ -154,11 +238,16 @@ export function cycleRate() {
   const rate = steps[(steps.indexOf(state.rate) + 1) % steps.length]
   write(RATE_KEY, String(rate))
   emit({ rate })
+  if (state.mode === 'audio') {
+    if (audio) audio.playbackRate = rate
+    return
+  }
   if (state.status === 'playing') skip(0)
 }
 
 /** Pasa a la siguiente de las mejores voces del idioma y sigue desde el párrafo actual. */
 export function cycleVoice() {
+  if (state.mode === 'audio') return
   const voices = rankedVoices(locale).slice(0, 6)
   if (voices.length < 2) return
   const i = voices.findIndex((v) => v.name === state.voice)

@@ -43,7 +43,7 @@ jobs:
       - name: Guion
         run: |
           REPO_NAME="${GITHUB_REPOSITORY#*/}"
-          SNAPSHOT_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}/data/snapshot.json" node scripts/audio-queue.mjs voz
+          SNAPSHOT_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}/data/app.json" node scripts/audio-queue.mjs voz
         env:
           VOZ_ES: ${{ vars.VOZ_ES }}
           VOZ_EN: ${{ vars.VOZ_EN }}

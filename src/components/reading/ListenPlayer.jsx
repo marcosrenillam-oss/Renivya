@@ -15,9 +15,10 @@ export default function ListenPlayer() {
   const n = useNarrator()
   const open = n.status !== 'idle' && n.segments.length > 0
   const seg = n.segments[n.index]
-  const progress = open ? (n.index + 1) / n.segments.length : 0
-  const voices = open ? rankedVoices(locale) : []
-  const voiceName = (n.voice || '').replace(/\s*\(.*\)\s*/g, '').replace(/\b(premium|enhanced|mejorada?)\b/gi, '').trim()
+  const audio = n.mode === 'audio'
+  const progress = !open ? 0 : audio && n.duration ? Math.min(1, n.elapsed / n.duration) : (n.index + 1) / n.segments.length
+  const voices = open && !audio ? rankedVoices(locale) : []
+  const voiceName = audio ? t('listen.renivyaVoice') : (n.voice || '').replace(/\s*\(.*\)\s*/g, '').replace(/\b(premium|enhanced|mejorada?)\b/gi, '').trim()
   const tap = (fn) => () => {
     haptic()
     fn()
@@ -38,7 +39,7 @@ export default function ListenPlayer() {
         >
           <div className="mx-auto max-w-xl border-2 border-foreground bg-background shadow-[4px_4px_0_hsl(var(--foreground)/0.9)]">
             <div className="h-[3px] bg-foreground/15">
-              <div className="h-full bg-destructive transition-[width] duration-500 ease-out" style={{ width: `${progress * 100}%` }} />
+              <div className={audio ? "h-full bg-destructive transition-[width] duration-300 ease-linear" : "h-full bg-destructive transition-[width] duration-500 ease-out"} style={{ width: `${progress * 100}%` }} />
             </div>
             <div className="flex items-center gap-1 py-1.5 pl-3 pr-1">
               <div className="min-w-0 flex-1">

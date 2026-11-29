@@ -122,3 +122,14 @@ export function chunkSentences(text, max = 220) {
   if (cur.trim()) out.push(cur.trim())
   return out
 }
+
+/** Huella del contenido narrado: si la noticia cambia, la grabación deja de valer. */
+export function storyAudioHash(story) {
+  const text = [story.title, story.summary, ...(story.body || []), ...(story.key_points || []), story.why_it_matters].filter(Boolean).join('\n')
+  let h = 0x811c9dc5
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i)
+    h = Math.imul(h, 0x01000193)
+  }
+  return (h >>> 0).toString(36)
+}

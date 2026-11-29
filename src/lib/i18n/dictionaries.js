@@ -292,7 +292,7 @@ const en = {
   'region.oceania': 'Oceania',
 }
 
-import { SECTIONS } from '@/lib/i18n/sections/index.js'
+import { SECTIONS } from './sections/index.js'
 
 const base = { es, en }
 

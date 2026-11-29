@@ -1,0 +1,70 @@
+# Voz de RENIVYA: cada hora graba con una voz neuronal (Kokoro, abierta y gratuita) las
+# noticias principales que aún no tienen grabación o que han cambiado. Las grabaciones se
+# guardan en la versión «voz» del repositorio y la publicación de la app las incluye.
+# Las demás noticias se siguen escuchando con la voz del propio móvil.
+name: Voz de las noticias
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: voz
+  cancel-in-progress: false
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: scripts/tts-requirements.txt
+      - name: Instalar la voz
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg >/dev/null
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch
+          pip install -q -r scripts/tts-requirements.txt
+      - name: Grabaciones actuales
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p voz
+          gh release view voz >/dev/null 2>&1 || gh release create voz --title "Voz de las noticias" --notes "Grabaciones de la app. Se renuevan solas cada hora." --latest=false
+          gh release download voz -D voz --clobber || true
+      - name: Guion
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          SNAPSHOT_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}/data/snapshot.json" node scripts/audio-queue.mjs voz
+        env:
+          VOZ_ES: ${{ vars.VOZ_ES }}
+          VOZ_EN: ${{ vars.VOZ_EN }}
+      - name: Grabar
+        run: python scripts/tts.py voz
+        env:
+          TTS_BUDGET: '2100'
+          VOZ_ES_VOICE: ${{ vars.VOZ_ES_VOICE }}
+          VOZ_EN_VOICE: ${{ vars.VOZ_EN_VOICE }}
+          VOZ_SPEED: ${{ vars.VOZ_SPEED }}
+      - name: Guardar las grabaciones
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          have=$(gh release view voz --json assets --jq '.assets[].name')
+          keep=$(jq -r '.[].f' voz/manifest.json)
+          for f in $keep; do
+            grep -qxF "$f" <<<"$have" || gh release upload voz "voz/$f"
+          done
+          gh release upload voz voz/manifest.json --clobber
+          for a in $have; do
+            [ "$a" = manifest.json ] && continue
+            grep -qxF "$a" <<<"$keep" || gh release delete-asset voz "$a" -y || true
+          done

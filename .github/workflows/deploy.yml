@@ -89,6 +89,14 @@ jobs:
     permissions:
       actions: write
     steps:
+      # GitHub apaga las tareas programadas de un repositorio público tras 60 días sin cambios
+      # en el código: se vuelven a activar en cada vuelta para que nunca dejen de funcionar.
+      - name: Mantener activas las tareas programadas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow enable deploy.yml -R "$GITHUB_REPOSITORY" || true
+          gh workflow enable weekly.yml -R "$GITHUB_REPOSITORY" || true
       - name: Próxima actualización en unos 15 minutos
         env:
           GH_TOKEN: ${{ github.token }}

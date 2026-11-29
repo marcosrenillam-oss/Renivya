@@ -389,6 +389,8 @@
   .dark .font-serif-text, .dark .font-serif { font-weight: 420; letter-spacing: 0.005em; }
   .dark .font-display { font-weight: 700; }
   /* Remate de imprenta al final de cada noticia. */
+  [data-para] { transition: background-color 0.4s ease, box-shadow 0.4s ease; }
+  [data-para].is-speaking { background-color: hsl(var(--foreground) / 0.05); box-shadow: -10px 0 0 hsl(var(--foreground) / 0.05), 10px 0 0 hsl(var(--foreground) / 0.05); }
   .end-mark::after { content: '\00a0■'; font-size: 0.7em; vertical-align: 0.08em; }
   .paper-float { animation: paper-float 6.5s ease-in-out infinite; transform-style: preserve-3d; }
   .paper-sheen {

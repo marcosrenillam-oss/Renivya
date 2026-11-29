@@ -54,6 +54,7 @@ export default function EditorialStory({ story, hideKeyPoints = false, folds = n
           {story.body.map((paragraph, i) => (
             <div key={i}>
               <p
+                data-para={i}
                 className={cn(
                   'news-body font-serif-text text-[1.12rem] leading-[1.68] text-foreground/90',
                   i === 0 && 'first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-display first-letter:text-[3.6rem] first-letter:font-bold first-letter:leading-[0.8]',

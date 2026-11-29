@@ -12,6 +12,9 @@ import { useAutoUpdate } from '@/hooks/useAutoUpdate'
 import UpdatePill from '@/components/shell/UpdatePill'
 import TabBar from '@/components/shell/TabBar'
 import { useEdgeSwipeBack } from '@/hooks/useEdgeSwipeBack'
+import ListenPlayer from '@/components/reading/ListenPlayer'
+import { useNarrator } from '@/lib/narrator'
+import { cn } from '@/lib/utils'
 
 /** Pantalla limpia: barra superior mínima + menú lateral. Sin barra inferior ni barra de estado. */
 export default function AppShell() {
@@ -23,6 +26,7 @@ export default function AppShell() {
   useEffect(() => setMenu(false), [location.pathname])
   const pageRef = useRef(null)
   useEdgeSwipeBack(pageRef, location.pathname !== '/' && !menu)
+  const listening = useNarrator().status !== 'idle'
 
   return (
     <AppProvider>
@@ -36,11 +40,12 @@ export default function AppShell() {
               initial={isViewTransitionActive() ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="mx-auto max-w-3xl pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-2"
+              className={cn('mx-auto max-w-3xl pt-2', listening ? 'pb-[calc(10rem+env(safe-area-inset-bottom))]' : 'pb-[calc(5.5rem+env(safe-area-inset-bottom))]')}
             >
               <Outlet />
             </motion.main>
           </div>
+          <ListenPlayer />
           <TabBar />
           <MenuDrawer open={menu} onClose={close} />
           <UpdatePill state={updatingApp ? 'app' : sync} />

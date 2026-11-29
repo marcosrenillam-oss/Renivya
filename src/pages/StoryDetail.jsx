@@ -126,7 +126,7 @@ export default function StoryDetail() {
   return (
     <>
     <ReadingProgress targetRef={articleRef} minutes={minutes} />
-    <article ref={articleRef} className="relative mx-auto max-w-6xl">
+    <article ref={articleRef} className="relative mx-auto max-w-6xl touch-pan-y touch-pinch-zoom">
       <header className="safe-x mx-auto max-w-3xl pt-2">
         <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))} className="mb-3 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />

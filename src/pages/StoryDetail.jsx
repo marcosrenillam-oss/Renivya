@@ -20,7 +20,7 @@ import { useStoryNeighbors, useStorySwipe } from '@/hooks/useStorySwipe'
 import SourceRow from '@/components/story/SourceRow'
 import StoryBreakdown from '@/components/story/StoryBreakdown'
 import { StoryPhoto } from '@/components/front/NewsRow'
-import StorySection from '@/components/story/StorySection'
+import Fold from '@/components/story/Fold'
 import StoryStateBadge from '@/components/story/StoryStateBadge'
 import StoryTimeline from '@/components/story/StoryTimeline'
 import { toast } from '@/components/ui/use-toast'
@@ -191,27 +191,31 @@ export default function StoryDetail() {
         {story.has_corrections && <p className="mt-4 border-l-2 border-destructive pl-3 font-serif-text text-[14px] italic">{t('story.correction')}</p>}
       </header>
 
-      <div className="safe-x mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
-        <div className="mx-auto w-full max-w-3xl space-y-14">
-          <EditorialStory story={story} hideKeyPoints />
-
-          <HeadlinesCompare story={story} sources={sourcesQ.data || []} />
-
-          {((story.timeline || []).length > 0 || (updatesQ.data || []).length > 0) && (
-            <StorySection id="timeline" title={(story.timeline || []).length ? t('story.timeline') : t('story.history')}>
-              <StoryTimeline events={story.timeline} updates={updatesQ.data || []} />
-            </StorySection>
-          )}
-
-          {(sourcesQ.data || []).length > 0 && (
-            <StorySection id="sources" title={t('story.sourceList')}>
-              <ul className="divide-y">
-                {sourcesQ.data.map((s) => (
-                  <SourceRow key={s.id} source={s} />
-                ))}
-              </ul>
-            </StorySection>
-          )}
+      <div className="safe-x mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
+        <div className="mx-auto w-full max-w-3xl">
+          <EditorialStory
+            story={story}
+            hideKeyPoints
+            folds={
+              <>
+                <HeadlinesCompare story={story} sources={sourcesQ.data || []} />
+                {((story.timeline || []).length > 0 || (updatesQ.data || []).length > 0) && (
+                  <Fold id="timeline" title={(story.timeline || []).length ? t('story.timeline') : t('story.history')} count={(story.timeline || []).length + (updatesQ.data || []).length}>
+                    <StoryTimeline events={story.timeline} updates={updatesQ.data || []} />
+                  </Fold>
+                )}
+                {(sourcesQ.data || []).length > 0 && (
+                  <Fold id="sources" title={t('story.sourceList')} count={sourcesQ.data.length} hint={[...new Set(sourcesQ.data.map((x) => x.source_name))].slice(0, 4).join(' · ')}>
+                    <ul className="divide-y">
+                      {sourcesQ.data.map((s) => (
+                        <SourceRow key={s.id} source={s} />
+                      ))}
+                    </ul>
+                  </Fold>
+                )}
+              </>
+            }
+          />
         </div>
 
         <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">

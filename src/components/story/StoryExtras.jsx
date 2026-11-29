@@ -1,3 +1,4 @@
+import Fold from '@/components/story/Fold'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Bell, BellRing } from 'lucide-react'
@@ -74,8 +75,7 @@ export function HeadlinesCompare({ story, sources = [] }) {
   }
   if (rows.length < 2) return null
   return (
-    <section id="headlines">
-      <h2 className="border-t-[3px] border-foreground pt-1.5 text-[12px] font-bold uppercase tracking-[0.2em]">{t('story.howTheyTellIt')}</h2>
+    <Fold id="headlines" title={t('story.howTheyTellIt')} count={Math.min(rows.length, 8)} hint={rows.slice(0, 3).map((r) => r.source_name).join(' · ')}>
       <ul className="divide-y divide-foreground/25">
         {rows.slice(0, 8).map((s) => (
           <li key={s.id || s.url}>
@@ -86,7 +86,7 @@ export function HeadlinesCompare({ story, sources = [] }) {
           </li>
         ))}
       </ul>
-    </section>
+    </Fold>
   )
 }
 
@@ -110,7 +110,7 @@ export function RelatedStories({ story }) {
       })
       .filter((x) => x.score >= 4)
       .sort((a, b) => b.score - a.score || (b.s.renivya_score ?? 0) - (a.s.renivya_score ?? 0))
-      .slice(0, 4)
+      .slice(0, 3)
       .map((x) => x.s)
   }, [stories, story])
   if (!related.length) return null

@@ -1,6 +1,7 @@
 import { pullQuote as quoteOf } from '@/components/front/storyText'
 import { AlertCircle, CheckCircle2, CircleDashed, HelpCircle, Info } from 'lucide-react'
 import StorySection from '@/components/story/StorySection'
+import Fold from '@/components/story/Fold'
 import { useI18n } from '@/lib/i18n/I18nContext'
 import { cn } from '@/lib/utils'
 
@@ -27,7 +28,7 @@ const pullQuote = (story) => {
 }
 
 /** Pieza editorial completa con trazabilidad por párrafo, hechos y contraste entre fuentes. */
-export default function EditorialStory({ story, hideKeyPoints = false }) {
+export default function EditorialStory({ story, hideKeyPoints = false, folds = null }) {
   const { t } = useI18n()
   const prov = story.provenance || {}
   const contrast = story.contrast || {}
@@ -74,18 +75,20 @@ export default function EditorialStory({ story, hideKeyPoints = false }) {
 
       {story.why_it_matters && (
         <StorySection id="why" title={t('story.whyItMatters')}>
-          <p className="type-body border-l-2 border-primary pl-4 text-[1.02rem]">{story.why_it_matters}</p>
+          <p className="border-l-2 border-foreground pl-4 font-serif-text text-[1.05rem] italic leading-relaxed">{story.why_it_matters}</p>
         </StorySection>
       )}
 
+      {/* Todo lo largo, plegado en un solo bloque compacto (como un índice). */}
+      <div className="border-b border-foreground">
       {story.context && (
-        <StorySection id="context" title={t('story.context')}>
-          <p className="type-body text-muted-foreground">{story.context}</p>
-        </StorySection>
+        <Fold id="context" title={t('story.context')} hint={story.context}>
+          <p className="news-body font-serif-text text-[16px] leading-relaxed text-foreground/85">{story.context}</p>
+        </Fold>
       )}
 
       {(story.known_facts || []).length > 0 && (
-        <StorySection id="facts" title={t('story.whatWeKnow')}>
+        <Fold id="facts" title={t('story.whatWeKnow')} count={Math.min(story.known_facts.length, 8)}>
           <ul className="divide-y divide-foreground/30 border-y border-foreground">
             {story.known_facts.slice(0, 8).map((fact, i) => {
               const style = FACT_STYLE[fact.status] || FACT_STYLE.reported
@@ -102,11 +105,11 @@ export default function EditorialStory({ story, hideKeyPoints = false }) {
               )
             })}
           </ul>
-        </StorySection>
+        </Fold>
       )}
 
       {hasContrast && (
-        <StorySection id="contrast" title={t('story.contrast')}>
+        <Fold id="contrast" title={t('story.contrast')} hint={t('story.contrastHint')}>
           <div className="grid gap-4 sm:grid-cols-2">
             <ContrastBlock title={t('story.agree')} items={contrast.coincidencias} tone="success" />
             <ContrastBlock title={t('story.differ')} items={contrast.diferencias} tone="warning" />
@@ -117,8 +120,10 @@ export default function EditorialStory({ story, hideKeyPoints = false }) {
             <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             {t('story.primarySource')}: {contrast.primary_source?.found ? contrast.primary_source.description : t('story.noPrimarySource')}
           </p>
-        </StorySection>
+        </Fold>
       )}
+      {folds}
+      </div>
     </div>
   )
 }

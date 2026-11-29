@@ -105,7 +105,7 @@ export default function TopStories() {
                 )
               ) : (
                 groups.map(([key, list], gi) => (
-                  <Reveal as="section" key={key}>
+                  <Reveal as="section" key={key} className={gi > 1 ? 'cv-auto' : undefined}>
                     <div className="rule-thick" />
                     <div className="flex items-baseline justify-between py-1.5">
                       <h2 className="font-display text-[22px] font-black uppercase tracking-[0.04em]">{getCategoryLabel(key, t)}</h2>

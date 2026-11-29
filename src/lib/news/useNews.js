@@ -21,6 +21,23 @@ export function byFront(a, b) {
   return frontRank(b) - frontRank(a) || String(a.id).localeCompare(String(b.id))
 }
 
+// Preparar las historias (idioma, tipografía, duplicados) es caro con cientos de ellas: se hace
+// una sola vez por versión de los datos y se comparte entre todas las pantallas que las usan.
+let prepared = { data: null, locale: null, hidden: null, stories: [] }
+function prepare(data, locale, hidden) {
+  if (prepared.data === data && prepared.locale === locale && prepared.hidden === hidden) return prepared.stories
+  const stories = mergeNearDuplicates((data || []).map((s) => storyInLocale(s, locale)).filter((s) => s && !inHiddenSection(s, hidden)))
+  prepared = { data, locale, hidden, stories }
+  return stories
+}
+let editionCache = { stories: null, edition: null, out: [] }
+function forEdition(stories, edition) {
+  if (editionCache.stories === stories && editionCache.edition === edition) return editionCache.out
+  const out = stories.filter((s) => storyInEdition(s, edition)).sort(byFront)
+  editionCache = { stories, edition, out }
+  return out
+}
+
 /**
  * Todas las historias vivas, ya en el idioma del lector. Las que no están enteras en ese
  * idioma (ni original ni traducción) no aparecen: nunca se mezclan idiomas.
@@ -34,10 +51,7 @@ export function useNews() {
     staleTime: 60_000,
   })
   // Las secciones que el lector ha ocultado no aparecen (salvo en la búsqueda).
-  const stories = useMemo(
-    () => mergeNearDuplicates((q.data || []).map((s) => storyInLocale(s, locale)).filter((s) => s && !inHiddenSection(s, hidden))),
-    [q.data, locale, hidden]
-  )
+  const stories = useMemo(() => prepare(q.data, locale, hidden), [q.data, locale, hidden])
   return { ...q, stories, total: q.data?.length ?? 0 }
 }
 
@@ -51,6 +65,6 @@ export function useEdition() {
 export function useEditionNews() {
   const edition = useEdition()
   const news = useNews()
-  const stories = useMemo(() => news.stories.filter((s) => storyInEdition(s, edition)).sort(byFront), [news.stories, edition])
+  const stories = useMemo(() => forEdition(news.stories, edition), [news.stories, edition])
   return { ...news, edition, stories }
 }

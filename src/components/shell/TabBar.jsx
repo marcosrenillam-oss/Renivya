@@ -25,15 +25,30 @@ export default function TabBar() {
   useEffect(() => {
     setHidden(false)
     last.current = window.scrollY
+    // Solo cuando desliza el lector (no cuando la app mueve la página por su cuenta).
+    let touched = 0
+    const onTouch = () => {
+      touched = Date.now()
+    }
     const onScroll = () => {
       const y = window.scrollY
+      if (Date.now() - touched > 1200) {
+        last.current = y
+        return
+      }
       const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 40
       if (Math.abs(y - last.current) < 8) return
       setHidden(y > last.current && y > 120 && !atBottom)
       last.current = y
     }
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('touchmove', onTouch, { passive: true })
+    window.addEventListener('wheel', onTouch, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('touchmove', onTouch)
+      window.removeEventListener('wheel', onTouch)
+    }
   }, [pathname])
 
   return (

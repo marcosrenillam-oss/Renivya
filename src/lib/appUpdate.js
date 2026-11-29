@@ -43,6 +43,20 @@ export async function applyUpdate() {
   } catch {
     /* sin service worker */
   }
+  // La app arranca desde la copia guardada: se guarda ya la nueva para que la recarga la abra.
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}index.html`, { cache: 'no-store' })
+    if (res.ok && typeof caches !== 'undefined') {
+      const html = await res.text()
+      const keys = (await caches.keys()).filter((k) => k.startsWith('renivya-') && k !== 'renivya-saved')
+      for (const k of keys) {
+        const c = await caches.open(k)
+        await c.put(`${import.meta.env.BASE_URL}index.html`, new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))
+      }
+    }
+  } catch {
+    /* sin red: se actualizará en la próxima apertura */
+  }
   location.reload()
   return true
 }

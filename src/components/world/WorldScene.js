@@ -59,7 +59,8 @@ export class GlobeScene {
     this.selected = null
 
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    // Hasta 1,75 píxeles por punto: igual de nítido a la vista y casi la mitad de trabajo en un iPhone.
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
     this.scene = new THREE.Scene()
     this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100)
     // Vista inicial sobre Europa y África (lat 28, lng 8).
@@ -246,7 +247,16 @@ export class GlobeScene {
     this.camera.updateProjectionMatrix()
   }
 
+  /** Pausa el dibujo cuando el globo no se ve (fuera de pantalla o app en segundo plano). */
+  setActive(active) {
+    if (active === this.active) return
+    this.active = active
+    cancelAnimationFrame(this.frame)
+    if (active) this.frame = requestAnimationFrame(this.loop)
+  }
+
   loop() {
+    if (this.active === false) return
     const t = this.clock.getElapsedTime()
     if (this.anim) {
       this.anim.t = Math.min(1, this.anim.t + 0.035)

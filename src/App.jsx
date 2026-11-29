@@ -39,7 +39,13 @@ const AppRoutes = () => {
   const { user, isLoadingAuth } = useAuth()
   // La página de noticia se precarga para que abrirla (y su transición de foto) sea instantáneo.
   useEffect(() => {
-    const id = setTimeout(() => import('@/pages/StoryDetail'), 1200)
+    // Las pantallas se precargan en segundo plano, una a una, cuando el móvil está libre:
+    // al cambiar de sección ya no hay que esperar a descargarlas.
+    const pages = [() => import('@/pages/StoryDetail'), () => import('@/pages/TopStories'), () => import('@/pages/World'), () => import('@/pages/Search'), () => import('@/pages/SavedStories'), () => import('@/pages/Profile'), () => import('@/components/world/WorldGlobe')]
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200))
+    let i = 0
+    const next = () => i < pages.length && pages[i++]().catch(() => {}).finally(() => idle(next))
+    const id = setTimeout(() => idle(next), 2500)
     return () => clearTimeout(id)
   }, [])
   if (isLoadingAuth) return null

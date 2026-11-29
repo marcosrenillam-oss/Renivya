@@ -29,10 +29,17 @@ export default function WorldGlobe({ countries = [], selected, onSelect, focus =
       },
     })
     sceneRef.current = scene
+    // Solo se dibuja mientras se ve (al bajar a la lista, el globo se para y el desplazamiento va fino).
+    const io = new IntersectionObserver(([e]) => scene.setActive(e.isIntersecting && document.visibilityState === 'visible'), { threshold: 0.05 })
+    io.observe(wrapRef.current)
+    const onVis = () => scene.setActive(document.visibilityState === 'visible')
+    document.addEventListener('visibilitychange', onVis)
     loadLandDots().then((pts) => sceneRef.current === scene && scene.setLand(pts)).catch(() => {})
     const ro = new ResizeObserver(([entry]) => scene.resize(entry.contentRect.width, entry.contentRect.height))
     ro.observe(wrapRef.current)
     return () => {
+      io.disconnect()
+      document.removeEventListener('visibilitychange', onVis)
       ro.disconnect()
       scene.dispose()
       sceneRef.current = null

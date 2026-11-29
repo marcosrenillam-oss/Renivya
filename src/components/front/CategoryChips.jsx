@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { centerInRow } from '@/lib/scrollRow'
 import { useI18n } from '@/lib/i18n/I18nContext'
 import { getCategoryLabel } from '@/lib/categories'
 import { haptic } from '@/lib/haptics'
@@ -10,7 +11,7 @@ export default function CategoryChips({ categories, value, onChange, allLabel })
   const rowRef = useRef(null)
   // La pestaña elegida (también al llegar con ?c=) se desliza a la vista.
   useEffect(() => {
-    rowRef.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    centerInRow(rowRef.current, rowRef.current?.querySelector('[aria-pressed="true"]'))
   }, [value])
   const chip = (id, label) => (
     <button

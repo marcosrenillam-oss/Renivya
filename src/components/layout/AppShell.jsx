@@ -33,9 +33,9 @@ export default function AppShell() {
           <div ref={pageRef}>
           <motion.main
               key={location.pathname}
-              initial={isViewTransitionActive() ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              initial={isViewTransitionActive() ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
               className="mx-auto max-w-3xl pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-2"
             >
               <Outlet />

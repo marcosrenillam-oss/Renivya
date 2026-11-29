@@ -16,6 +16,7 @@ import { getLanguageName } from '@/lib/languages'
 import { flagEmoji } from '@/lib/flags'
 import { haptic } from '@/lib/haptics'
 import { webglAvailable } from '@/lib/webgl'
+import { centerInRow } from '@/lib/scrollRow'
 import { cn } from '@/lib/utils'
 
 const WorldGlobe = lazy(() => import('@/components/world/WorldGlobe'))
@@ -33,6 +34,14 @@ export default function World() {
   const region = params.get('region')
   const [category, setCategory] = useState(null)
   const hasWebgl = useMemo(() => webglAvailable(), [])
+  // El globo (WebGL) se crea justo después de pintar la página: el cambio de sección es inmediato.
+  const [globeReady, setGlobeReady] = useState(false)
+  useEffect(() => {
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => setGlobeReady(true))
+    })
+    return () => cancelAnimationFrame(id)
+  }, [])
   const chipsRef = useRef(null)
 
   // Importancia por país (todas las historias, en cualquier idioma: el globo no muestra texto).
@@ -64,7 +73,7 @@ export default function World() {
   // La bandera elegida (también desde el globo) se desliza a la vista.
   useEffect(() => {
     const el = chipsRef.current?.querySelector(`[data-code="${selected || 'all'}"]`)
-    el?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    centerInRow(chipsRef.current, el)
   }, [selected])
 
   const pool = useMemo(() => {
@@ -97,7 +106,7 @@ export default function World() {
             <Suspense fallback={<div className="skeleton mx-auto aspect-square w-[92%] rounded-full" />}>
               {hasWebgl ? (
                 <div id="world-globe" className="relative mx-auto aspect-square w-full max-w-[560px] scroll-mt-16">
-                  <WorldGlobe countries={report.countries} selected={selected} onSelect={select} focus={regionCountries[0]?.code} dimmed={dimmed} className="relative h-full w-full" />
+                  {globeReady ? <WorldGlobe countries={report.countries} selected={selected} onSelect={select} focus={regionCountries[0]?.code} dimmed={dimmed} className="relative h-full w-full" /> : <div className="skeleton mx-auto aspect-square w-[88%] rounded-full" />}
                 </div>
               ) : (
                 <div className="safe-x">

@@ -126,5 +126,7 @@ export default function FrontGrid({ stories }) {
     } else if (kind === 'rows2') rows(2)
     else rows(3)
   }
-  return <div>{blocks}</div>
+  // Los primeros bloques se pintan ya; el resto, al acercarse (desplazamiento fino en móviles).
+  // «La imagen» sale a sangre (márgenes negativos) y no se envuelve: la contención la recortaría.
+  return <div>{blocks.map((b, i) => (i < 3 || String(b.key).startsWith('i') ? b : <div key={b.key} className="cv-auto">{b}</div>))}</div>
 }

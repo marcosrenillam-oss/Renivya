@@ -383,6 +383,8 @@
   }
   .font-serif-text { font-feature-settings: "kern", "liga"; }
   .tabular-nums { font-feature-settings: "tnum", "lnum"; }
+  /* Bloques de listas largas: el navegador no los pinta hasta que se acercan a la pantalla. */
+  .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 220px; }
   /* De noche, el texto algo más grueso y con más aire para leer sin cansar. */
   .dark .font-serif-text, .dark .font-serif { font-weight: 420; letter-spacing: 0.005em; }
   .dark .font-display { font-weight: 700; }

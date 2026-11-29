@@ -25,12 +25,19 @@ function Paper({ index, count, pos, cardW, story, edition, others, active, onTap
   const scale = useTransform(offset, (o) => 1 - Math.min(Math.abs(o), 2) * 0.06)
   const opacity = useTransform(offset, (o) => (Math.abs(o) > 2.2 ? 0 : 1 - Math.min(Math.abs(o), 1.5) * 0.3))
   const zIndex = useTransform(offset, (o) => 100 - Math.round(Math.abs(o) * 10))
-  const brightness = useTransform(offset, (o) => `brightness(${1 - Math.min(Math.abs(o), 1.5) * 0.1})`)
+  // Sombra encima (no un filtro): el móvil la mueve sin volver a pintar el periódico en cada fotograma.
+  const shade = useTransform(offset, (o) => Math.min(Math.abs(o), 1.5) * 0.08)
+  // Los periódicos que no se ven no se pintan (solo su hoja vacía).
+  const [near, setNear] = useState(() => Math.abs(wrapOffset(index, pos.get(), count)) < 2.4)
+  useMotionValueEvent(offset, 'change', (o) => {
+    const v = Math.abs(o) < 2.4
+    if (v !== near) setNear(v)
+  })
 
   return (
     <motion.div
       className="absolute left-1/2 top-0 h-full will-change-transform [transform-style:preserve-3d]"
-      style={{ width: cardW, marginLeft: -cardW / 2, x, z, rotateY, scale, opacity, zIndex, filter: brightness }}
+      style={{ width: cardW, marginLeft: -cardW / 2, x, z, rotateY, scale, opacity, zIndex }}
       onTap={() => onTap(index)}
     >
       <motion.div
@@ -39,8 +46,9 @@ function Paper({ index, count, pos, cardW, story, edition, others, active, onTap
         animate={{ opacity: 1, y: 0, rotateX: 0 }}
         transition={{ delay: 0.1 + 0.08 * Math.min(index, 4), duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="paper-float h-full w-full" style={{ animationDelay: `${-index * 1.3}s` }}>
-          <NewspaperPage story={story} edition={edition} others={others} active={active} />
+        <div className="paper-float relative h-full w-full" style={{ animationDelay: `${-index * 1.3}s` }}>
+          {near ? <NewspaperPage story={story} edition={edition} others={others} active={active} /> : <div className="newsprint h-full w-full" />}
+          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: shade }} />
         </div>
       </motion.div>
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-6 left-[8%] h-5 w-[84%] rounded-[50%] bg-black/30 blur-xl" />

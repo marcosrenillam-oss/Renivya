@@ -330,7 +330,21 @@ async function main() {
     sent = true
     log('correo enviado')
   } else log('correo no enviado (modo prueba o faltan GMAIL_USER / GMAIL_APP_PASSWORD)')
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `sent=${sent}\n`)
+  // Notas para publicarlo como «versión» en GitHub (que avisa por correo sin contraseñas).
+  const notes = [
+    `**${T.hello(NAME)}** ${T.intro}`,
+    '',
+    ...stories.slice(0, 8).map((s) => `- ${s.is_breaking ? `**${T.breaking}** · ` : ''}[${s.title.replace(/[[\]]/g, '')}](${linkOf(s)})`),
+    '',
+    APP_URL ? `[${T.open}](${APP_URL})` : '',
+    '',
+    `_${T.footer}_`,
+  ].join('\n')
+  writeFileSync(join(OUT_DIR, 'notas.md'), notes)
+  if (process.env.GITHUB_OUTPUT) {
+    appendFileSync(process.env.GITHUB_OUTPUT, `sent=${sent}\n`)
+    appendFileSync(process.env.GITHUB_OUTPUT, `file=${file}\nstamp=${stamp}\ntitle=${T.subject(fmtDate(now, { day: 'numeric', month: 'long' }))}\n`)
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

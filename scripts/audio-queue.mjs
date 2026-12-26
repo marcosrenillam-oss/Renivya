@@ -51,12 +51,14 @@ for (const { locale, edition, count } of PLAN) {
     if (items.has(key)) continue
     const segments = buildNarration(story, { locale, t, section: sectionOf(story, t), sources: sourceNames(story) })
     if (!segments.length) continue
-    items.set(key, { key, id: story.id, locale, h: storyAudioHash(story), title: story.title, segments })
+    // Turno de grabación: los idiomas se alternan para que ninguno se quede siempre sin tiempo.
+    items.set(key, { turn: (added + 0.5) / count, key, id: story.id, locale, h: storyAudioHash(story), title: story.title, segments })
     added++
   }
 }
 
 if (!existsSync(OUT)) mkdirSync(OUT, { recursive: true })
-writeFileSync(join(OUT, 'queue.json'), JSON.stringify({ items: [...items.values()] }))
+const ordered = [...items.values()].sort((a, b) => a.turn - b.turn)
+writeFileSync(join(OUT, 'queue.json'), JSON.stringify({ items: ordered }))
 const chars = [...items.values()].reduce((n, i) => n + i.segments.reduce((m, s) => m + s.text.length, 0), 0)
 console.log(`[voz] ${items.size} noticias en el guion (${chars} caracteres)`)

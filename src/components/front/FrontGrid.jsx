@@ -129,5 +129,5 @@ export default function FrontGrid({ stories }) {
   // Los primeros bloques se pintan ya; el resto, al acercarse (desplazamiento fino en móviles).
   // «La imagen» sale a sangre (márgenes negativos) y no se envuelve: la contención la recortaría.
   // En el ordenador, a tres columnas como una página de periódico (en el móvil, una debajo de otra).
-  return <div className="lg:grid lg:grid-cols-3 lg:items-start lg:gap-x-8">{blocks.map((b, i) => (i < 3 || String(b.key).startsWith('i') ? b : <div key={b.key} className="cv-auto">{b}</div>))}</div>
+  return <div className="lg:grid lg:grid-cols-3 lg:items-start lg:gap-x-8 xl:grid-cols-4 2xl:grid-cols-5">{blocks.map((b, i) => (i < 3 || String(b.key).startsWith('i') ? b : <div key={b.key} className="cv-auto">{b}</div>))}</div>
 }

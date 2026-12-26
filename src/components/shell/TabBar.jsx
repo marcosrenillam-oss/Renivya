@@ -59,7 +59,7 @@ export default function TabBar() {
         hidden && 'translate-y-full lg:translate-y-0'
       )}
     >
-      <ul className="mx-auto grid max-w-3xl grid-cols-4">
+      <ul className="mx-auto grid max-w-3xl grid-cols-4 lg:max-w-none lg:px-6">
         {TABS.map(({ to, key, icon: Icon, end }) => (
           <li key={to}>
             <NavLink

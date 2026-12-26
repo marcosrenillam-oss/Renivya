@@ -95,8 +95,8 @@ export default function Profile() {
   const initial = (user?.full_name || '?').trim().charAt(0).toUpperCase()
 
   return (
-    <div className="safe-x space-y-10 pt-3">
-      <header className="flex items-center gap-4 border-b-[3px] border-double border-foreground pb-4">
+    <div className="safe-x space-y-10 pt-3 lg:grid lg:grid-cols-3 lg:items-start lg:gap-x-10 lg:gap-y-8 lg:space-y-0">
+      <header className="lg:col-span-3 flex items-center gap-4 border-b-[3px] border-double border-foreground pb-4">
         <span className="flex h-[64px] w-[64px] shrink-0 items-center justify-center border-2 border-foreground font-masthead text-[36px]" aria-hidden="true">
           {initial}
         </span>
@@ -219,12 +219,12 @@ export default function Profile() {
           haptic('medium')
           logout()
         }}
-        className="flex min-h-[48px] w-full items-center justify-center gap-2 border-y-2 border-foreground py-3 text-[12px] font-bold uppercase tracking-[0.18em] text-destructive active:bg-muted"
+        className="lg:col-span-3 flex min-h-[48px] w-full items-center justify-center gap-2 border-y-2 border-foreground py-3 text-[12px] font-bold uppercase tracking-[0.18em] text-destructive active:bg-muted"
       >
         <LogOut className="h-4 w-4" aria-hidden="true" /> {t('profile.logout')}
       </button>
 
-      <div className="space-y-1 pb-4 text-center text-[12px] text-muted-foreground">
+      <div className="lg:col-span-3 space-y-1 pb-4 text-center text-[12px] text-muted-foreground">
         <p>{t('profile.storage')}</p>
         <p className="space-x-3 pt-1">
           <Link to="/about" className="underline underline-offset-2">{t('nav.about')}</Link>

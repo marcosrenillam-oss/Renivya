@@ -50,7 +50,7 @@ export default function EditorialStory({ story, hideKeyPoints = false, folds = n
       )}
 
       {(story.body || []).length > 0 && (
-        <div className="space-y-5">
+        <div className="space-y-5 lg:columns-2 lg:gap-10">
           {story.body.map((paragraph, i) => (
             <div key={i}>
               <p

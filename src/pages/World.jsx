@@ -105,7 +105,7 @@ export default function World() {
           <div className="relative lg:sticky lg:top-28">
             <Suspense fallback={<div className="skeleton mx-auto aspect-square w-[92%] rounded-full" />}>
               {hasWebgl ? (
-                <div id="world-globe" className="relative mx-auto aspect-square w-full max-w-[560px] scroll-mt-16">
+                <div id="world-globe" className="relative mx-auto aspect-square w-full max-w-[560px] scroll-mt-16 lg:max-w-[min(100%,calc(100dvh-13rem))]">
                   {globeReady ? <WorldGlobe countries={report.countries} selected={selected} onSelect={select} focus={regionCountries[0]?.code} dimmed={dimmed} className="relative h-full w-full" /> : <div className="skeleton mx-auto aspect-square w-[88%] rounded-full" />}
                 </div>
               ) : (

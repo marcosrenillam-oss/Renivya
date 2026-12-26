@@ -76,7 +76,7 @@ export default function FrontPageCarousel({ stories, edition }) {
   useEffect(() => {
     const el = wrapRef.current
     if (!el) return undefined
-    const ro = new ResizeObserver(([e]) => setCardW(Math.min(370, e.contentRect.width * 0.8)))
+    const ro = new ResizeObserver(([e]) => setCardW(Math.min(e.contentRect.width >= 960 ? 440 : 370, e.contentRect.width * 0.8)))
     ro.observe(el)
     return () => ro.disconnect()
   }, [])

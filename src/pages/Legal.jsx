@@ -9,7 +9,7 @@ export default function Legal() {
   const { t } = useI18n()
   const p = (k) => t(k).split('\n\n').map((x, i) => <p key={i}>{x}</p>)
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 lg:columns-2 lg:gap-12 lg:px-4 xl:columns-3 [&>header]:lg:[column-span:all]">
       <PageHeader title={t('legal.title')} subtitle={t('legal.subtitle')} />
       <Part title={t('legal.noticeTitle')}>{p('legal.notice')}</Part>
       <Part title={t('legal.mediaTitle')}>

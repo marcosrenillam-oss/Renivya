@@ -126,8 +126,8 @@ export default function StoryDetail() {
   return (
     <>
     <ReadingProgress targetRef={articleRef} minutes={minutes} />
-    <article ref={articleRef} className="relative mx-auto max-w-6xl touch-pan-y touch-pinch-zoom">
-      <header className="safe-x mx-auto max-w-3xl pt-2">
+    <article ref={articleRef} className="relative mx-auto max-w-6xl lg:max-w-none touch-pan-y touch-pinch-zoom">
+      <header className="safe-x mx-auto max-w-3xl pt-2 lg:max-w-none">
         <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))} className="mb-3 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           {t('story.back')}
@@ -137,7 +137,7 @@ export default function StoryDetail() {
           <CategoryChip category={story.category} className="!text-foreground" />
           <StoryStateBadge story={story} />
         </div>
-        <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="border-t border-foreground pt-3 font-display text-[34px] font-black leading-[1.05] tracking-[-0.015em]">
+        <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="border-t border-foreground pt-3 font-display text-[34px] font-black leading-[1.05] tracking-[-0.015em] lg:text-[58px]">
           {getHeadlineText(story)}
         </motion.h1>
         <p className="mt-3 font-serif-text text-[1.2rem] italic leading-[1.5] text-foreground/85">{story.summary}</p>
@@ -146,7 +146,7 @@ export default function StoryDetail() {
         {story.image_url && (
           <figure className="mt-5 overflow-hidden">
             <motion.div style={{ y: heroY }} className="overflow-hidden">
-              <StoryPhoto story={story} eager transition className="aspect-[3/2] w-full object-cover [filter:grayscale(0.1)_contrast(1.05)]" />
+              <StoryPhoto story={story} eager transition className="aspect-[3/2] w-full object-cover lg:max-h-[65vh] [filter:grayscale(0.1)_contrast(1.05)]" />
             </motion.div>
             {(image?.credit || image?.sourceName) && <figcaption className="mt-1.5 border-b border-foreground/30 pb-1.5 text-[11px] italic text-muted-foreground">{t('story.imageCredit', { credit: image.credit || image.sourceName })}</figcaption>}
           </figure>
@@ -191,8 +191,8 @@ export default function StoryDetail() {
         {story.has_corrections && <p className="mt-4 border-l-2 border-destructive pl-3 font-serif-text text-[14px] italic">{t('story.correction')}</p>}
       </header>
 
-      <div className="safe-x mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
-        <div className="mx-auto w-full max-w-3xl">
+      <div className="safe-x mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
+        <div className="mx-auto w-full max-w-3xl lg:max-w-none">
           <EditorialStory
             story={story}
             hideKeyPoints

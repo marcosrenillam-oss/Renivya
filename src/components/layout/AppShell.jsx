@@ -27,8 +27,6 @@ export default function AppShell() {
   const pageRef = useRef(null)
   useEdgeSwipeBack(pageRef, location.pathname !== '/' && !menu)
   const listening = useNarrator().status !== 'idle'
-  // En el ordenador, las páginas de noticias usan todo el ancho; las de texto se quedan en una columna cómoda.
-  const wide = ['/', '/top-stories', '/world'].includes(location.pathname) || location.pathname.startsWith('/story/')
 
   return (
     <AppProvider>
@@ -42,7 +40,7 @@ export default function AppShell() {
               initial={isViewTransitionActive() ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className={cn('mx-auto max-w-3xl pt-2 lg:pt-14', wide && 'lg:max-w-6xl', listening ? 'pb-[calc(10rem+env(safe-area-inset-bottom))]' : 'pb-[calc(5.5rem+env(safe-area-inset-bottom))]')}
+              className={cn('mx-auto max-w-3xl pt-2 lg:max-w-none lg:px-6 lg:pt-14', listening ? 'pb-[calc(10rem+env(safe-area-inset-bottom))]' : 'pb-[calc(5.5rem+env(safe-area-inset-bottom))]')}
             >
               <Outlet />
             </motion.main>

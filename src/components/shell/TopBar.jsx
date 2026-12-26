@@ -21,7 +21,7 @@ export default function TopBar({ onMenu }) {
 
   return (
     <header className={cn('safe-top sticky top-0 z-40 bg-background transition-[border-color] duration-300', scrolled ? 'border-b border-foreground' : 'border-b border-transparent')}>
-      <div className="safe-x mx-auto flex h-14 max-w-3xl items-center justify-between lg:max-w-6xl">
+      <div className="safe-x mx-auto flex h-14 max-w-3xl items-center justify-between lg:max-w-none lg:px-10">
         <button
           type="button"
           onClick={() => {

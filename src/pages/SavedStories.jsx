@@ -16,7 +16,7 @@ export default function SavedStories() {
   const q = useQuery({ queryKey: ['saved-stories', user?.id], queryFn: listSavedStories, enabled: Boolean(user) })
   const stories = (q.data || []).map((s) => storyInLocale(s, locale)).filter(Boolean).sort((a, b) => String(b.saved_at || '').localeCompare(String(a.saved_at || '')))
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:px-4">
       <header className="pt-1">
         <div className="rule-thick" />
         <h1 className="py-1 font-display text-[36px] font-black leading-[1.05]">{t('page.saved.title')}</h1>
@@ -39,7 +39,7 @@ export default function SavedStories() {
           </Link>
         </div>
       ) : (
-        <div className="divide-y divide-foreground border-y border-foreground">
+        <div className="divide-y divide-foreground border-y border-foreground lg:grid lg:grid-cols-3 lg:gap-x-8 lg:divide-y-0 lg:[&>*]:border-b lg:[&>*]:border-foreground">
           {stories.map((s) => (
             <NewsRow key={s.id} story={s} />
           ))}

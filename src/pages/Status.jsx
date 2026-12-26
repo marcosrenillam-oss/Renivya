@@ -82,7 +82,7 @@ export default function Status() {
   const next = meta?.generated_at ? new Date(Date.parse(meta.generated_at) + 15 * 60000) : null
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-7 lg:columns-2 lg:gap-12 lg:px-4 [&>header]:lg:[column-span:all]">
       <header className="pt-1">
         <div className="rule-thick" />
         <h1 className="py-1 font-display text-[34px] font-black leading-[1.05]">{t('status.title')}</h1>

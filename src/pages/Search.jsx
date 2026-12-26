@@ -52,7 +52,7 @@ export default function SearchPage() {
   const following = q && isFollowed(q)
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:px-4">
       <header className="pt-1">
         <div className="rule-thick" />
         <h1 className="py-1 font-display text-[36px] font-black leading-[1.05]">{t('page.search.title')}</h1>
@@ -105,7 +105,7 @@ export default function SearchPage() {
             </button>
           </div>
           {partial && <p className="border-t border-foreground pt-2 font-serif-text text-[14px] italic text-muted-foreground">{t('search.partial')}</p>}
-          <div className="divide-y divide-foreground border-y border-foreground">
+          <div className="divide-y divide-foreground border-y border-foreground lg:grid lg:grid-cols-3 lg:gap-x-8 lg:divide-y-0 lg:[&>*]:border-b lg:[&>*]:border-foreground">
             {results.map((s) => (
               <NewsRow key={s.id} story={s} />
             ))}

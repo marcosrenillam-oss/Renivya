@@ -123,7 +123,7 @@ export default function Welcome() {
 
   return (
     <div className="min-h-screen-dvh grain relative flex flex-col bg-background text-foreground">
-      <div className="safe-top safe-x relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <div className={cn('safe-top safe-x relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))]', step === 'intro' ? 'lg:max-w-none lg:px-16' : 'lg:max-w-2xl')}>
         <div className="flex items-center justify-between pb-3 pt-3">
           {step !== 'intro' ? (
             <button type="button" onClick={() => go(step === 'country' ? 'account' : 'intro')} className="-ml-1 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground/70" aria-label={t('auth.back')}>
@@ -143,11 +143,11 @@ export default function Welcome() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15, duration: 0.6 }}
-                className="mt-6 font-display text-[40px] font-black leading-[1.02] tracking-[-0.015em]"
+                className="mt-6 font-display text-[40px] font-black leading-[1.02] tracking-[-0.015em] lg:text-center lg:text-[64px]"
               >
                 {t('auth.tagline')}
               </motion.h1>
-              <div className="mt-4 grid grid-cols-2 gap-4 border-t border-foreground pt-3 font-serif-text text-[13px] leading-snug text-foreground/75">
+              <div className="mt-4 grid grid-cols-2 gap-4 border-t border-foreground pt-3 font-serif-text text-[13px] leading-snug text-foreground/75 lg:gap-12 lg:text-[19px]">
                 <p className="first-letter:float-left first-letter:mr-1 first-letter:font-display first-letter:text-[36px] first-letter:font-black first-letter:leading-[0.85]">{t('auth.introCol1')}</p>
                 <p className="border-l border-foreground/30 pl-4">{t('auth.introCol2')}</p>
               </div>

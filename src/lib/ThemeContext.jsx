@@ -35,7 +35,7 @@ export function ThemeProvider({ children }) {
     document.documentElement.classList.toggle('theme-sepia', resolvedTheme === 'sepia')
     document.documentElement.style.colorScheme = resolvedTheme === 'dark' ? 'dark' : 'light'
     // Barra de estado del navegador del color del papel.
-    const bar = { light: '#F7F6F2', dark: '#191613', sepia: '#E9DFCF' }[resolvedTheme]
+    const bar = { light: '#F8F6F2', dark: '#161313', sepia: '#E6D9BC' }[resolvedTheme]
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bar))
   }, [resolvedTheme])
 

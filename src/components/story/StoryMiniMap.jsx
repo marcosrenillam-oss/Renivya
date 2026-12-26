@@ -69,7 +69,7 @@ export default function StoryMiniMap({ story }) {
     places.forEach((p, i) => {
       const px = x(p.at[1])
       const py = y(p.at[0])
-      const color = i === 0 && story.is_breaking ? token('--destructive') : i === 0 ? '#f07a10' : '#f5c518'
+      const color = i === 0 && story.is_breaking ? token('--destructive') : i === 0 ? '#c75a72' : '#e8b7c0'
       ctx.strokeStyle = color
       ctx.lineWidth = 1.5
       ctx.beginPath()

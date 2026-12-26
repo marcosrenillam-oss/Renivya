@@ -51,17 +51,17 @@ function loadPhoto(url) {
 
 export async function renderClipping({ story, kicker, dateLine, footer }) {
   await Promise.all(
-    ['900 64px "Old Standard TT"', 'italic 32px "Source Serif 4"', '96px "UnifrakturMaguntia"', '600 22px Inter'].map((f) => document.fonts?.load(f).catch(() => null))
+    ['700 60px "Libre Bodoni"', 'italic 32px "Libre Caslon Text"', '96px "UnifrakturMaguntia"', '400 22px "Libre Caslon Text"'].map((f) => document.fonts?.load(f).catch(() => null))
   )
   const canvas = document.createElement('canvas')
   canvas.width = W
   canvas.height = H
   const ctx = canvas.getContext('2d')
-  const ink = '#141414'
-  const red = '#b3121e'
+  const ink = '#1D1618'
+  const red = '#801E37'
 
   // Papel con un poco de grano.
-  ctx.fillStyle = '#f4f0e6'
+  ctx.fillStyle = '#F8F6F2'
   ctx.fillRect(0, 0, W, H)
   for (let i = 0; i < 9000; i++) {
     ctx.fillStyle = `rgba(80,60,30,${Math.random() * 0.035})`
@@ -71,20 +71,22 @@ export async function renderClipping({ story, kicker, dateLine, footer }) {
   ctx.fillStyle = ink
   ctx.textBaseline = 'alphabetic'
   // Cabecera
+  ctx.fillStyle = red
   ctx.fillRect(M, 70, W - 2 * M, 6)
+  ctx.fillStyle = ink
   ctx.textAlign = 'center'
   ctx.font = '104px "UnifrakturMaguntia", serif'
   ctx.fillText('Renivya', W / 2, 190)
   ctx.fillRect(M, 218, W - 2 * M, 2)
   ctx.fillRect(M, 226, W - 2 * M, 2)
-  ctx.font = '600 22px Inter, sans-serif'
+  ctx.font = '700 22px "Libre Caslon Text", serif'
   ctx.textAlign = 'left'
   ctx.fillText(dateLine.toUpperCase(), M, 262)
   ctx.fillRect(M, 282, W - 2 * M, 2)
 
   let y = 340
   if (kicker) {
-    ctx.font = '700 24px Inter, sans-serif'
+    ctx.font = '700 24px "Libre Caslon Text", serif'
     ctx.fillStyle = story.is_breaking ? red : ink
     ctx.fillText(kicker.toUpperCase(), M, y)
     ctx.fillStyle = ink
@@ -93,7 +95,7 @@ export async function renderClipping({ story, kicker, dateLine, footer }) {
 
   const photo = await loadPhoto(story.image_url)
   const maxText = W - 2 * M
-  ctx.font = '900 64px "Old Standard TT", Georgia, serif'
+  ctx.font = '700 60px "Libre Bodoni", Georgia, serif'
   const titleLines = clampLines(ctx, wrap(ctx, story.title, maxText), photo ? 3 : 5, maxText)
   y += 52
   for (const line of titleLines) {
@@ -102,7 +104,7 @@ export async function renderClipping({ story, kicker, dateLine, footer }) {
   }
 
   y += 4
-  ctx.font = 'italic 32px "Source Serif 4", Georgia, serif'
+  ctx.font = 'italic 32px "Libre Caslon Text", Georgia, serif'
   ctx.fillStyle = '#2a2a2a'
   const summaryLines = clampLines(ctx, wrap(ctx, story.summary, maxText), photo ? 3 : 7, maxText)
   for (const line of summaryLines) {
@@ -119,7 +121,7 @@ export async function renderClipping({ story, kicker, dateLine, footer }) {
     const gap = 40
     const colW = (W - 2 * M - gap) / 2
     const bottom = H - 140
-    ctx.font = '28px "Source Serif 4", Georgia, serif'
+    ctx.font = '28px "Libre Caslon Text", Georgia, serif'
     const lines = wrap(ctx, story.body.join(' '), colW)
     // Columnas equilibradas: si el texto es corto, mitad y mitad.
     const perCol = Math.min(Math.floor((bottom - y) / 40), Math.ceil(lines.length / 2))
@@ -151,7 +153,7 @@ export async function renderClipping({ story, kicker, dateLine, footer }) {
 
   // Pie
   ctx.fillRect(M, H - 108, W - 2 * M, 2)
-  ctx.font = '600 22px Inter, sans-serif'
+  ctx.font = '700 22px "Libre Caslon Text", serif'
   ctx.fillText(footer, M, H - 70)
   ctx.textAlign = 'right'
   ctx.fillText('■', W - M, H - 70)

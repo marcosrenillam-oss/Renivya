@@ -20,6 +20,7 @@ export default function Greeting() {
   return (
     <motion.header initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="safe-x">
       <div className="rule-thick" />
+      <p className="city-line">✦ Madrid ✦</p>
       <h1 className="font-masthead py-1 text-center text-[clamp(52px,16vw,76px)] leading-[1.05] text-foreground">Renivya</h1>
       <div className="rule-double" />
       <div className="flex items-center justify-between gap-2 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/80">

@@ -67,12 +67,12 @@ export default function TabBar() {
               end={end}
               onClick={() => haptic()}
               className={({ isActive }) =>
-                cn('relative flex h-[54px] flex-col items-center justify-center gap-0.5 transition-colors', isActive ? 'text-foreground' : 'text-foreground/45')
+                cn('relative flex h-[54px] flex-col items-center justify-center gap-0.5 transition-colors', isActive ? 'text-destructive' : 'text-foreground/45')
               }
             >
               {({ isActive }) => (
                 <>
-                  {isActive && <span className="absolute inset-x-6 top-0 h-[3px] bg-foreground" aria-hidden="true" />}
+                  {isActive && <span className="absolute inset-x-6 top-0 h-[3px] bg-destructive" aria-hidden="true" />}
                   <Icon className="h-[21px] w-[21px]" strokeWidth={isActive ? 2 : 1.6} aria-hidden="true" />
                   <span className={cn('text-[9.5px] uppercase tracking-[0.14em]', isActive ? 'font-bold' : 'font-semibold')}>{t(key)}</span>
                 </>

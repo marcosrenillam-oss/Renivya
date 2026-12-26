@@ -137,7 +137,7 @@ export class GlobeScene {
     this.graticule.material.color = cssColor('--foreground')
     this.graticule.material.opacity = dark ? 0.1 : 0.14
     // Degradado de importancia: amarillo (poca) → naranja (media) → rojo (máxima).
-    this.heat = [new THREE.Color('#f5c518'), new THREE.Color('#f07a10'), new THREE.Color('#c8102e')]
+    this.heat = [new THREE.Color('#e8b7c0'), new THREE.Color('#c75a72'), new THREE.Color('#8f1f38')]
     this.markers.forEach((m) => {
       const c = this.heatColor(m.weight)
       m.dot.material.color = c

@@ -146,63 +146,63 @@ export function buildHtml(stories, { now = new Date() } = {}) {
     .join('')
 
   return `<!doctype html><html lang="${LOCALE}"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Libre+Bodoni:ital,wght@0,400..700;1,700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@500;700&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { margin: 0; color: #141210; font-family: 'Source Serif 4', Georgia, serif; font-size: 10.5pt; line-height: 1.42; background: #f3eee2; }
+  body { margin: 0; color: #1D1618; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 10.5pt; line-height: 1.42; background: #F8F6F2; }
   /* El papel cubre toda la hoja y los márgenes se repiten en cada página. */
-  .paper { position: fixed; inset: 0; background: radial-gradient(120% 80% at 50% 0%, #f7f3e9, #efe8d8 70%, #e9e1cf); z-index: -1; }
+  .paper { position: fixed; inset: 0; background: radial-gradient(120% 80% at 50% 0%, #FDFDFB, #F8F6F2 70%, #EEEBE7); z-index: -1; }
   .content { padding: 13mm 13mm 15mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .runfoot { position: fixed; left: 13mm; right: 13mm; bottom: 6mm; display: flex; justify-content: space-between; font: 700 6.5pt Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #6b655a; border-top: .5pt solid #b9b2a2; padding-top: 1.2mm; }
   .front { }
   a { color: inherit; text-decoration: none; }
-  .rule { border-top: 0.8pt solid #141210; }
-  .rule.thick { border-top: 2.6pt solid #141210; }
-  .rule.double { border-top: 3pt double #141210; }
+  .rule { border-top: 0.8pt solid #1D1618; }
+  .rule.thick { border-top: 2.6pt solid #801E37; }
+  .rule.double { border-top: 3pt double #1D1618; }
   .masthead { text-align: center; }
   .ears { display: flex; justify-content: space-between; font: 700 7.5pt Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; padding: 2mm 0 1mm; }
   .title { font-family: 'UnifrakturMaguntia', serif; font-size: 56pt; line-height: 1; margin: 0 0 1.5mm; }
   .dateline { display: flex; justify-content: space-between; font: 700 7.5pt Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 1.4mm 0; }
   .kicker { display: block; font: 700 7pt Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #555; margin-bottom: 1mm; }
-  .kicker.red { color: #b3121e; }
-  h1, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; margin: 0; letter-spacing: -0.01em; }
+  .kicker.red { color: #801E37; }
+  h1, h3 { font-family: 'Libre Bodoni', Georgia, serif; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
   .lead h1 { font-size: 25pt; line-height: 1.04; margin: 2mm 0 2.5mm; }
   .lead .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6mm; }
-  .photo { width: 100%; height: auto; max-height: 85mm; object-fit: cover; filter: grayscale(1) contrast(1.12) sepia(.15); display: block; margin: 1.5mm 0 2mm; border: .5pt solid #141210; }
+  .photo { width: 100%; height: auto; max-height: 85mm; object-fit: cover; filter: grayscale(1) contrast(1.12) sepia(.15); display: block; margin: 1.5mm 0 2mm; border: .5pt solid #1D1618; }
   .lead .photo { max-height: 66mm; }
   .lead .text p:nth-child(n+2) { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
   .seconds .photo { max-height: 26mm; }
   .boxes { break-inside: avoid; }
   .seconds .text p { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
   .text p { margin: 0 0 1.6mm; text-align: justify; hyphens: auto; }
-  .lead .text p:first-child::first-letter { float: left; font: 900 34pt/0.8 'Playfair Display', serif; margin: 1mm 1.5mm 0 0; }
+  .lead .text p:first-child::first-letter { float: left; font: 700 34pt/0.8 'Libre Bodoni', serif; margin: 1mm 1.5mm 0 0; }
   .cols2 { column-count: 2; column-gap: 6mm; column-rule: .5pt solid #b9b2a2; }
   .byline { font-style: italic; font-size: 8pt; color: #555; margin: 1mm 0 0; }
   .seconds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 4mm; }
-  .seconds .story + .story { border-left: .5pt solid #141210; padding-left: 5mm; }
+  .seconds .story + .story { border-left: .5pt solid #1D1618; padding-left: 5mm; }
   .story { break-inside: avoid; }
   .story h3 { font-size: 13pt; line-height: 1.12; margin-bottom: 1.5mm; }
   .story.big h3 { font-size: 21pt; line-height: 1.06; }
   .boxes { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6mm; margin-top: 4mm; }
-  .box { border-top: 2.6pt solid #141210; border-bottom: .8pt solid #141210; padding: 2mm 0; }
+  .box { border-top: 2.6pt solid #1D1618; border-bottom: .8pt solid #1D1618; padding: 2mm 0; }
   .box h4 { font: 700 8pt Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 2mm; }
   .box ol { list-style: none; margin: 0; padding: 0; }
-  .box li { display: flex; gap: 2mm; align-items: baseline; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 12pt; padding: .8mm 0; }
+  .box li { display: flex; gap: 2mm; align-items: baseline; font-family: 'Libre Bodoni', serif; font-weight: 700; font-size: 12pt; padding: .8mm 0; }
   .box li a { text-decoration: underline; text-decoration-thickness: .4pt; text-underline-offset: 2pt; }
-  .dots { flex: 1; border-bottom: .8pt dotted #141210; transform: translateY(-1mm); }
+  .dots { flex: 1; border-bottom: .8pt dotted #1D1618; transform: translateY(-1mm); }
   .figures { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
-  .figures b { display: block; font: 900 24pt 'Playfair Display', serif; }
+  .figures b { display: block; font: 700 24pt 'Libre Bodoni', serif; }
   .figures span { font: 700 7pt Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #555; }
-  .open { display: inline-block; margin-top: 3mm; border: .8pt solid #141210; padding: 1.5mm 3mm; font: 700 7.5pt Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+  .open { display: inline-block; margin-top: 3mm; border: .8pt solid #1D1618; padding: 1.5mm 3mm; font: 700 7.5pt Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
   .section { margin-top: 7mm; }
   .sec-head { break-after: avoid; }
   .keep { break-inside: avoid; }
   .section .story.big .photo { max-height: 72mm; }
   .sec-head { margin-bottom: 4mm; }
-  .sec-head h2 { font: 900 26pt 'Playfair Display', serif; text-transform: uppercase; letter-spacing: .04em; margin: 1.5mm 0; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 7mm; margin-top: 4mm; border-top: .8pt solid #141210; padding-top: 3mm; }
+  .sec-head h2 { font: 700 26pt 'Libre Bodoni', serif; text-transform: uppercase; letter-spacing: .04em; margin: 1.5mm 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 7mm; margin-top: 4mm; border-top: .8pt solid #1D1618; padding-top: 3mm; }
   .grid .story { padding-bottom: 3mm; border-bottom: .5pt solid #b9b2a2; }
 </style></head><body>
 <div class="paper"></div>
@@ -242,22 +242,22 @@ ${sectionPages}
 
 function emailHtml(stories) {
   const top = stories.slice(0, 5)
-  return `<div style="background:#f3eee2;padding:24px 0;font-family:Georgia,serif;color:#141210">
-  <div style="max-width:560px;margin:0 auto;background:#faf7ef;padding:24px 28px;border-top:4px solid #141210">
+  return `<div style="background:#F8F6F2;padding:24px 0;font-family:Georgia,serif;color:#1D1618">
+  <div style="max-width:560px;margin:0 auto;background:#FDFDFB;padding:24px 28px;border-top:4px solid #1D1618">
     <div style="text-align:center;font-family:'UnifrakturMaguntia','Old English Text MT',Georgia,serif;font-size:44px;line-height:1">Renivya</div>
-    <div style="border-top:3px double #141210;margin:8px 0 4px"></div>
+    <div style="border-top:3px double #1D1618;margin:8px 0 4px"></div>
     <div style="font:bold 10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;text-align:center">${T.weekly}</div>
     <p style="font-size:17px;margin:18px 0 6px"><i>${esc(T.hello(NAME))}</i></p>
     <p style="font-size:15px;line-height:1.5;margin:0 0 16px">${esc(T.intro)}</p>
     ${top
       .map(
-        (s) => `<div style="border-top:1px solid #141210;padding:10px 0">
-        <div style="font:bold 9px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${s.is_breaking ? '#b3121e' : '#666'}">${esc(s.is_breaking ? T.breaking : CATEGORY[s.category] || '')}</div>
-        <a href="${esc(linkOf(s))}" style="color:#141210;text-decoration:none;font:bold 19px Georgia,serif;line-height:1.2">${esc(s.title)}</a>
+        (s) => `<div style="border-top:1px solid #1D1618;padding:10px 0">
+        <div style="font:bold 9px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:${s.is_breaking ? '#801E37' : '#666'}">${esc(s.is_breaking ? T.breaking : CATEGORY[s.category] || '')}</div>
+        <a href="${esc(linkOf(s))}" style="color:#1D1618;text-decoration:none;font:bold 19px Georgia,serif;line-height:1.2">${esc(s.title)}</a>
       </div>`
       )
       .join('')}
-    ${APP_URL ? `<p style="margin:18px 0 0"><a href="${esc(APP_URL)}" style="display:inline-block;background:#141210;color:#faf7ef;padding:10px 16px;font:bold 11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;text-decoration:none">${T.open}</a></p>` : ''}
+    ${APP_URL ? `<p style="margin:18px 0 0"><a href="${esc(APP_URL)}" style="display:inline-block;background:#1D1618;color:#FDFDFB;padding:10px 16px;font:bold 11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;text-decoration:none">${T.open}</a></p>` : ''}
     <p style="font-size:12px;color:#666;margin:20px 0 0"><i>${esc(T.footer)}</i></p>
   </div></div>`
 }

@@ -116,7 +116,7 @@ export default function World() {
             </Suspense>
             <div className="safe-x mx-auto mt-1 flex max-w-[320px] items-center gap-2 text-[11px] text-muted-foreground">
               <span>{t('world.legendLow')}</span>
-              <span className="h-1.5 flex-1 rounded-full" style={{ background: 'linear-gradient(90deg, #f5c518, #f07a10, #c8102e)' }} />
+              <span className="h-1.5 flex-1 rounded-full" style={{ background: 'linear-gradient(90deg, #e8b7c0, #c75a72, #8f1f38)' }} />
               <span>{t('world.legendHigh')}</span>
             </div>
           </div>

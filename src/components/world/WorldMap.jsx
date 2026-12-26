@@ -5,7 +5,7 @@ import { getCountryName } from '@/lib/countries'
 import { useI18n } from '@/lib/i18n/I18nContext'
 import { cn } from '@/lib/utils'
 
-const HEAT = ['#f5c518', '#f07a10', '#c8102e']
+const HEAT = ['#e8b7c0', '#c75a72', '#8f1f38']
 function heat(w = 0) {
   const t = Math.max(0, Math.min(1, w))
   const [a, b] = t < 0.5 ? [HEAT[0], HEAT[1]] : [HEAT[1], HEAT[2]]

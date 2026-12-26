@@ -14,7 +14,7 @@ export default function Logo({ size = 36, bare = false, withWordmark = false, cl
         {RULES.map(([y, h]) => (
           <rect key={y} x="10" y={y - h / 2} width="44" height={h} fill={ink} />
         ))}
-        <path d={R_PATH} fill={ink} />
+        <path d={R_PATH} fill={bare ? ink : LOGO_COLORS.red} />
       </svg>
       {withWordmark && <span className="font-masthead text-[1.6rem] leading-none text-foreground">Renivya</span>}
     </span>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Inter:wght@400;500;600;700&family=UnifrakturMaguntia&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display+SC&family=UnifrakturMaguntia&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,58 +6,59 @@
 @layer base {
   /* MODO SEPIA — papel antiguo amarillento y tinta parda, para leer con luz cálida */
   :root.theme-sepia {
-    --background: 37 36% 88%;
-    --foreground: 24 30% 13%;
-    --card: 37 38% 90%;
-    --card-foreground: 24 30% 13%;
-    --popover: 37 38% 90%;
-    --popover-foreground: 24 30% 13%;
-    --primary: 24 30% 13%;
-    --primary-foreground: 37 36% 88%;
-    --secondary: 36 26% 81%;
-    --secondary-foreground: 24 30% 13%;
-    --muted: 36 26% 81%;
-    --muted-foreground: 28 18% 31%;
+    --background: 41 46% 82%;
+    --foreground: 26 36% 11%;
+    --card: 41 48% 85%;
+    --card-foreground: 26 36% 11%;
+    --popover: 41 48% 85%;
+    --popover-foreground: 26 36% 11%;
+    --primary: 26 36% 11%;
+    --primary-foreground: 41 46% 82%;
+    --secondary: 39 36% 75%;
+    --secondary-foreground: 26 36% 11%;
+    --muted: 39 36% 75%;
+    --muted-foreground: 28 26% 26%;
     --accent: 26 22% 30%;
     --accent-foreground: 37 36% 88%;
-    --destructive: 356 70% 36%;
+    --destructive: 345 62% 29%;
     --destructive-foreground: 40 42% 96%;
-    --border: 34 22% 72%;
-    --input: 34 22% 68%;
-    --ring: 24 30% 13%;
+    --border: 32 28% 62%;
+    --input: 32 28% 56%;
+    --ring: 26 36% 11%;
   }
   /* MODO CLARO — marfil cálido, tinta oscura, terracota + cian mineral */
   :root {
-    --background: 45 20% 97%;
-    --foreground: 0 0% 7%;
-    --card: 45 20% 98%;
-    --card-foreground: 0 0% 7%;
-    --popover: 45 20% 98%;
-    --popover-foreground: 0 0% 7%;
-    --primary: 0 0% 8%;
-    --primary-foreground: 45 20% 97%;
-    --secondary: 40 8% 92%;
-    --secondary-foreground: 0 0% 7%;
-    --muted: 40 8% 92%;
-    --muted-foreground: 0 0% 38%;
+    --background: 40 30% 96%;
+    --foreground: 345 14% 10%;
+    --card: 40 40% 99%;
+    --card-foreground: 345 14% 10%;
+    --popover: 40 40% 99%;
+    --popover-foreground: 345 14% 10%;
+    --primary: 345 14% 10%;
+    --primary-foreground: 40 30% 96%;
+    --secondary: 30 14% 90%;
+    --secondary-foreground: 345 14% 10%;
+    --muted: 30 14% 90%;
+    --muted-foreground: 345 6% 36%;
     --accent: 0 0% 30%;
     --accent-foreground: 45 20% 97%;
-    --destructive: 354 83% 41%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 82%;
-    --input: 0 0% 78%;
-    --ring: 0 0% 8%;
+    --destructive: 345 62% 31%;
+    --destructive-foreground: 40 40% 98%;
+    --border: 30 10% 78%;
+    --input: 30 10% 72%;
+    --ring: 345 14% 10%;
     --chart-1: 0 0% 10%;
     --chart-2: 0 0% 45%;
-    --chart-3: 354 83% 41%;
+    --chart-3: 345 62% 31%;
     --chart-4: 28 92% 50%;
     --chart-5: 45 95% 50%;
     --radius: 1rem;
-    --font-heading: "Old Standard TT", "Times New Roman", Georgia, serif;
-    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-    --font-display: "Old Standard TT", "Times New Roman", Georgia, serif;
-    --font-serif: "Source Serif 4", Georgia, serif;
+    --font-heading: "Libre Bodoni", "Times New Roman", Georgia, serif;
+    --font-body: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+    --font-display: "Libre Bodoni", "Times New Roman", Georgia, serif;
+    --font-serif: "Libre Caslon Text", Georgia, serif;
     --font-masthead: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
+    --font-label: "Playfair Display SC", Georgia, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --sidebar-background: 44 34% 96%;
     --sidebar-foreground: 222 24% 14%;
@@ -94,8 +95,8 @@
     --viz-5: #b0437e;
 
     /* Design system */
-    --surface: 40 8% 93%;
-    --surface-elevated: 40 6% 89%;
+    --surface: 35 16% 92%;
+    --surface-elevated: 35 14% 88%;
     --text-secondary: 0 0% 30%;
     --success: 152 42% 38%;
     --warning: 36 72% 46%;
@@ -109,28 +110,28 @@
 
   /* MODO OSCURO — carbón suave */
   .dark {
-    --background: 30 12% 9%;
-    --foreground: 38 30% 88%;
-    --card: 30 11% 11%;
-    --card-foreground: 38 30% 88%;
-    --popover: 30 11% 11%;
-    --popover-foreground: 38 30% 88%;
-    --primary: 38 30% 88%;
-    --primary-foreground: 30 12% 9%;
-    --secondary: 30 9% 15%;
-    --secondary-foreground: 38 30% 88%;
-    --muted: 30 9% 15%;
-    --muted-foreground: 34 10% 62%;
+    --background: 345 9% 8%;
+    --foreground: 36 28% 90%;
+    --card: 345 8% 11%;
+    --card-foreground: 36 28% 90%;
+    --popover: 345 8% 11%;
+    --popover-foreground: 36 28% 90%;
+    --primary: 36 28% 90%;
+    --primary-foreground: 345 9% 8%;
+    --secondary: 345 7% 16%;
+    --secondary-foreground: 36 28% 90%;
+    --muted: 345 7% 16%;
+    --muted-foreground: 345 6% 66%;
     --accent: 34 12% 70%;
     --accent-foreground: 0 0% 7%;
-    --destructive: 354 80% 58%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 32 9% 24%;
-    --input: 32 9% 28%;
-    --ring: 38 30% 88%;
+    --destructive: 345 58% 64%;
+    --destructive-foreground: 345 24% 9%;
+    --border: 345 6% 25%;
+    --input: 345 6% 29%;
+    --ring: 36 28% 90%;
     --chart-1: 40 15% 90%;
     --chart-2: 0 0% 60%;
-    --chart-3: 354 80% 58%;
+    --chart-3: 345 58% 64%;
     --chart-4: 28 92% 55%;
     --chart-5: 45 95% 55%;
     --sidebar-background: 220 16% 8%;
@@ -165,8 +166,8 @@
     --viz-4: #7476e0;
     --viz-5: #c9629a;
 
-    --surface: 30 10% 12%;
-    --surface-elevated: 30 9% 16%;
+    --surface: 345 8% 12%;
+    --surface-elevated: 345 7% 16%;
     --text-secondary: 34 12% 72%;
     --success: 152 48% 50%;
     --warning: 36 80% 56%;
@@ -319,12 +320,11 @@
   .font-masthead { font-family: var(--font-masthead); font-weight: 400; letter-spacing: 0; }
   .font-serif-text { font-family: var(--font-serif); }
   .newsprint {
-    background-color: #efe8d8;
-    color: #1d1a16;
-    background-image:
-      radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
-      radial-gradient(90% 70% at 100% 100%, rgba(120, 90, 40, 0.16), transparent 70%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.24 0 0 0 0 0.15 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
+    outline: 1px solid hsl(var(--foreground));
+    outline-offset: -7px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.24 0 0 0 0 0.15 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .newsprint-photo { filter: grayscale(1) contrast(1.15) brightness(0.98) sepia(0.18); mix-blend-mode: multiply; }
   .no-scrollbar { scrollbar-width: none; }
@@ -362,10 +362,12 @@
   }
   .rule-top { border-top: 1px solid hsl(var(--foreground)); }
   .rule-bottom { border-bottom: 1px solid hsl(var(--foreground)); }
-  .rule-thick { border-top: 3px solid hsl(var(--foreground)); }
+  .rule-thick { height: 6px; border-top: 4px solid hsl(var(--destructive)); border-bottom: 1px solid hsl(var(--foreground)); }
   .rule-double { border-top: 3px double hsl(var(--foreground)); }
   /* Sección: versalitas reales de la letra de texto. */
   .kicker { font-family: var(--font-serif); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; font-variant-caps: all-small-caps; font-feature-settings: "smcp", "c2sc"; color: hsl(var(--muted-foreground)); }
+  /* Línea de ciudad sobre la cabecera. */
+  .city-line { font-family: var(--font-label); font-size: 12px; letter-spacing: 0.5em; padding: 4px 0 2px; text-align: center; color: hsl(var(--destructive)); border-bottom: 1px solid hsl(var(--destructive)); }
   .font-display { font-feature-settings: "kern", "liga", "dlig"; text-wrap: balance; }
   /* Texto corrido de periódico: justificado con guiones (según el idioma de la página),
      sin viudas ni huérfanas, cifras de estilo antiguo y comillas colgadas. */
@@ -388,6 +390,7 @@
   /* De noche, el texto algo más grueso y con más aire para leer sin cansar. */
   .dark .font-serif-text, .dark .font-serif { font-weight: 420; letter-spacing: 0.005em; }
   .dark .font-display { font-weight: 700; }
+  .dark .font-serif-text, .dark .font-serif { font-weight: 400; }
   /* Remate de imprenta al final de cada noticia. */
   [data-para] { transition: background-color 0.4s ease, box-shadow 0.4s ease; }
   [data-para].is-speaking { background-color: hsl(var(--foreground) / 0.05); box-shadow: -10px 0 0 hsl(var(--foreground) / 0.05), 10px 0 0 hsl(var(--foreground) / 0.05); }

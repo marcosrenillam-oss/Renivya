@@ -18,12 +18,12 @@ export default function NewspaperPage({ story, edition, others = [], active = fa
   const date = moment(story.published_at).locale(locale)
   const issue = moment().dayOfYear() + 1000 * (moment().year() - 2025)
   const text = [story.summary, ...(story.body || [])].filter(Boolean).join(' ')
-  const ink = '#16130f'
+  const ink = 'hsl(var(--foreground))'
   const photoFilter = active ? 'grayscale(0.05) contrast(1.05) saturate(1.05)' : 'grayscale(1) contrast(1.15) sepia(0.2)'
 
   return (
     <article
-      className="newsprint relative flex h-full w-full flex-col overflow-hidden rounded-[6px] px-4 pb-3 pt-3 text-left"
+      className="newsprint relative flex h-full w-full flex-col overflow-hidden rounded-[2px] px-4 pb-3 pt-3 text-left"
       style={{ color: ink, boxShadow: '0 40px 60px -30px rgba(0,0,0,0.6), 0 12px 24px -12px rgba(0,0,0,0.35), inset 0 0 40px rgba(120,90,40,0.18)' }}
     >
       <div className="flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.14em] opacity-70">
@@ -32,9 +32,9 @@ export default function NewspaperPage({ story, edition, others = [], active = fa
       </div>
       <h3 className="font-masthead mt-0.5 text-center text-[42px] leading-[1.02]">Renivya</h3>
       <div className="border-y-[1.5px] py-[2px]" style={{ borderColor: ink }}>
-        <div className="flex items-center justify-between border-y px-0.5 py-[3px] text-[9px] font-semibold uppercase tracking-[0.12em]" style={{ borderColor: `${ink}66` }}>
+        <div className="flex items-center justify-between border-y px-0.5 py-[3px] text-[9px] font-semibold uppercase tracking-[0.12em]" style={{ borderColor: 'hsl(var(--foreground) / 0.4)' }}>
           <span className="truncate">{date.format(locale === 'es' ? 'D [de] MMMM, YYYY' : 'MMMM D, YYYY')}</span>
-          {story.is_breaking ? <span className="ml-2 shrink-0 text-[#a3121f]">{t('home.breaking')}</span> : <span className="ml-2 truncate">{getCategoryLabel(story.category, t)}</span>}
+          {story.is_breaking ? <span className="ml-2 shrink-0 text-destructive">{t('home.breaking')}</span> : <span className="ml-2 truncate">{getCategoryLabel(story.category, t)}</span>}
         </div>
       </div>
 
@@ -59,10 +59,10 @@ export default function NewspaperPage({ story, edition, others = [], active = fa
       )}
 
       <div className="relative mt-2.5 min-h-0 flex-1 overflow-hidden">
-        <p className="font-serif-text columns-2 gap-3 text-justify text-[11px] leading-[1.42] [hyphens:auto] first-letter:float-left first-letter:mr-1 first-letter:font-display first-letter:text-[32px] first-letter:font-black first-letter:leading-[0.8]" lang={locale}>
+        <p className="font-serif-text columns-2 gap-3 text-justify text-[11px] leading-[1.42] [hyphens:auto] first-letter:float-left first-letter:mr-1 first-letter:font-display first-letter:text-[32px] first-letter:font-bold first-letter:leading-[0.8] first-letter:text-destructive" lang={locale}>
           {text}
         </p>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12" style={{ background: 'linear-gradient(to bottom, transparent, #ece4d2)' }} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12" style={{ background: 'linear-gradient(to bottom, transparent, hsl(var(--card)))' }} />
       </div>
 
       {others.length > 0 && (
@@ -70,7 +70,7 @@ export default function NewspaperPage({ story, edition, others = [], active = fa
           <p className="text-[8.5px] font-bold uppercase tracking-[0.16em] opacity-70">{t('home.alsoToday')}</p>
           <div className="mt-1 grid grid-cols-2 gap-3">
             {others.slice(0, 2).map((o, i) => (
-              <p key={o.id} className={cn('line-clamp-2 font-display text-[12px] font-bold leading-[1.15]', i && 'border-l pl-3')} style={{ borderColor: `${ink}44` }}>
+              <p key={o.id} className={cn('line-clamp-2 font-display text-[12px] font-bold leading-[1.15]', i && 'border-l pl-3')} style={{ borderColor: 'hsl(var(--foreground) / 0.27)' }}>
                 {o.title}
               </p>
             ))}
@@ -78,7 +78,7 @@ export default function NewspaperPage({ story, edition, others = [], active = fa
         </div>
       )}
 
-      <div className="mt-1.5 flex items-center justify-between border-t pt-1.5 text-[9.5px] font-medium opacity-75" style={{ borderColor: `${ink}55` }}>
+      <div className="mt-1.5 flex items-center justify-between border-t pt-1.5 text-[9.5px] font-medium opacity-75" style={{ borderColor: 'hsl(var(--foreground) / 0.33)' }}>
         <span className="truncate">{t('home.according', { sources: sourcesLabel(story, t) })}</span>
         <span className="ml-2 shrink-0">1</span>
       </div>

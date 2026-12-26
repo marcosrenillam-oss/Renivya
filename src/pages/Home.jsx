@@ -5,6 +5,7 @@ import FrontPageCarousel from '@/components/front/FrontPageCarousel'
 import FrontGrid from '@/components/front/FrontGrid'
 import { FollowedUpdates } from '@/components/story/StoryExtras'
 import TopicsStrip from '@/components/front/TopicsStrip'
+import DailyBriefing from '@/components/reading/DailyBriefing'
 import MissedBox from '@/components/reading/MissedBox'
 import EmptyEdition from '@/components/front/EmptyEdition'
 import FeedError from '@/components/story/FeedError'
@@ -46,6 +47,7 @@ export default function Home() {
       ) : (
         <>
           <BreakingTicker stories={breaking} />
+          <DailyBriefing stories={front} />
           <MissedBox stories={stories} />
           <FollowedUpdates />
           <TopicsStrip />
@@ -63,7 +65,10 @@ export default function Home() {
             <section className="safe-x">
               <div className="rule-thick" />
               <h2 className="py-1.5 text-[13px] font-bold uppercase tracking-[0.2em]">{t('home.more')}</h2>
-              <FrontGrid stories={rest.slice(0, shown)} />
+              {/* Por tandas: al pedir más, lo ya leído no cambia de sitio. */}
+              {Array.from({ length: Math.ceil(Math.min(shown, rest.length) / PAGE) }, (_, i) => (
+                <FrontGrid key={i} stories={rest.slice(i * PAGE, Math.min(shown, (i + 1) * PAGE))} />
+              ))}
               {rest.length > shown && (
                 <button type="button" onClick={() => setShown((n) => n + PAGE)} className="mt-2 w-full border-y-2 border-foreground py-3 text-[12px] font-bold uppercase tracking-[0.18em] text-foreground active:bg-muted">
                   {t('home.showMore')}

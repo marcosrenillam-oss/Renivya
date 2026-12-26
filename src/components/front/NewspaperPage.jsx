@@ -19,6 +19,8 @@ export default function NewspaperPage({ story, edition, others = [], active = fa
   const issue = moment().dayOfYear() + 1000 * (moment().year() - 2025)
   const text = [story.summary, ...(story.body || [])].filter(Boolean).join(' ')
   const ink = 'hsl(var(--foreground))'
+  // Cuanto más largo el titular, algo más pequeña la letra: así se lee entero.
+  const titleSize = story.title.length > 95 ? 'text-[19px]' : story.title.length > 68 ? 'text-[22px]' : 'text-[25px]'
   const photoFilter = active ? 'grayscale(0.05) contrast(1.05) saturate(1.05)' : 'grayscale(1) contrast(1.15) sepia(0.2)'
 
   return (
@@ -38,7 +40,7 @@ export default function NewspaperPage({ story, edition, others = [], active = fa
         </div>
       </div>
 
-      <h2 className="mt-2.5 line-clamp-3 font-display text-[25px] font-black leading-[1.02] tracking-[-0.015em]">{story.title}</h2>
+      <h2 className={cn(titleSize, "mt-2.5 line-clamp-5 shrink-0 font-display font-black leading-[1.02] tracking-[-0.015em]")}>{story.title}</h2>
 
       {img && imgOk && (
         <figure className="mt-2.5">

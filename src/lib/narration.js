@@ -87,7 +87,7 @@ export function buildNarration(story, { locale = 'es', t = (k) => k, section = '
   if (section) push(t('listen.section'), section, 260)
   push(t('listen.headline'), story.title, 700)
   if (story.summary) push(t('listen.summary'), story.summary, 650)
-  const body = (story.body || []).filter((p, i) => !(i === 0 && near(p, story.summary)))
+  const body = (story.body || []).filter((p, i) => !(i === 0 && near(p, story.summary))).slice(0, 4)
   if (body.length) {
     body.forEach((p, i) => push(t('listen.story', { n: i + 1, total: body.length }), p, 520, { para: (story.body || []).indexOf(p) }))
   } else if ((story.key_points || []).length) {

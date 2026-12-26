@@ -89,7 +89,7 @@ export default function TopStories() {
             )}
           </div>
           <AnimatePresence mode="wait">
-            <motion.div key={`${category ?? 'all'}-${sub ?? ''}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className={cn('safe-x space-y-8', !selected && 'lg:grid lg:grid-cols-3 lg:items-start lg:gap-8 lg:space-y-0 xl:grid-cols-4')}>
+            <motion.div key={`${category ?? 'all'}-${sub ?? ''}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className={cn('safe-x space-y-8', !selected && 'lg:block lg:columns-3 lg:gap-8 xl:columns-4 lg:[&>*]:mb-8 lg:[&>*]:break-inside-avoid')}>
               {selected ? (
                 selected.length ? (
                   <div className="border-t-[3px] border-foreground">

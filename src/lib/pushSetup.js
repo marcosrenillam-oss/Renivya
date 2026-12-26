@@ -32,7 +32,7 @@ async function vapidKeys() {
 }
 
 /** Pide permiso, se suscribe y devuelve el código para pegar en GitHub. */
-export async function enablePush({ edition, locale }) {
+export async function enablePush({ edition, locale, prefs = {} }) {
   const permission = await Notification.requestPermission()
   if (permission !== 'granted') throw new Error('permission')
   const reg = await navigator.serviceWorker.ready
@@ -40,11 +40,33 @@ export async function enablePush({ edition, locale }) {
   if (old) await old.unsubscribe().catch(() => {})
   const keys = await vapidKeys()
   const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: fromB64url(keys.pub) })
-  const config = { v: 1, sub: sub.toJSON(), pub: keys.pub, priv: keys.priv, edition, locale }
-  const code = btoa(unescape(encodeURIComponent(JSON.stringify(config))))
-  const saved = { code, edition, locale, at: new Date().toISOString() }
+  const config = { v: 1, sub: sub.toJSON(), pub: keys.pub, priv: keys.priv, edition, locale, ...prefs }
+  return store(config, edition, locale)
+}
+
+const encode = (config) => btoa(unescape(encodeURIComponent(JSON.stringify(config))))
+const decode = (code) => JSON.parse(decodeURIComponent(escape(atob(code))))
+
+function store(config, edition, locale) {
+  const saved = { code: encode(config), edition, locale, at: new Date().toISOString() }
   localStorage.setItem(STORE, JSON.stringify(saved))
   return saved
+}
+
+/** Temas y horas elegidos ({ off, quiet, tz }). Cambian el código, que hay que volver a pegar. */
+export function pushPrefs(saved = savedPush()) {
+  try {
+    const { off = [], quiet = null } = decode(saved.code)
+    return { off, quiet }
+  } catch {
+    return { off: [], quiet: null }
+  }
+}
+
+export function updatePushPrefs(prefs) {
+  const saved = savedPush()
+  if (!saved) return null
+  return store({ ...decode(saved.code), ...prefs }, saved.edition, saved.locale)
 }
 
 /** Aviso de prueba local (sin pasar por GitHub). */

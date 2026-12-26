@@ -8,7 +8,7 @@ import { deriveStatus, deriveTrend, detectEvolution } from './evolution.js'
 import { mediaCandidates, persistMedia } from './media.js'
 import { detectCountries } from './normalizer.js'
 import { extractKeywords } from './semantic.js'
-import { computeConfidence, computeScore } from './scoring.js'
+import { computeConfidence, computeScore, isUrgentHeadline } from './scoring.js'
 import { duplicateGroupId } from './clustering.js'
 import { uniq } from './stats.js'
 
@@ -75,7 +75,7 @@ export async function upsertStoryFromMembers(db, { story, oldMembers = [], newMe
   const provisionalStatus = analysis.independentSources < 2 ? 'developing' : 'active'
   const editorial = buildEditorial({ members, analysis, category, countries, status: provisionalStatus, locale })
   const conf = computeConfidence({ analysis, languages, firstPublishedAt, lastPublishedAt, insufficientInfo: editorial.insufficient_info, correctedFacts: story?.has_corrections ? 1 : 0, now })
-  const sc = computeScore({ category, countries, languages, analysis, text: allText, confidence: conf.confidence, status: provisionalStatus, firstPublishedAt, lastPublishedAt, now })
+  const sc = computeScore({ title: members.map((m) => m.title).find(isUrgentHeadline) ?? members[0]?.title, category, countries, languages, analysis, text: allText, confidence: conf.confidence, status: provisionalStatus, firstPublishedAt, lastPublishedAt, now })
 
   const lead = rankMembers(members)[0]
   const sources = rankMembers(members)

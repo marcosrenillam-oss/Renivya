@@ -89,7 +89,7 @@ export async function runIngestionCycle(db, { provider, now = new Date(), embedd
  * Visita una vez la página de cada noticia nueva para completar lo que el feed no trae:
  * la foto de portada (og:image) si falta y el texto completo del artículo si el del feed es corto.
  */
-export async function enrichArticles(db, provider, { limit = 900, concurrency = 12, shortText = 900 } = {}) {
+export async function enrichArticles(db, provider, { limit = 900, concurrency = 12, shortText = 2400 } = {}) {
   const pending = (await db.NewsItem.filterAll({ status: 'pending', is_demo: false }, '-published_at', 5000))
     .filter((i) => !i.article_checked && (!i.image_url || String(i.content || '').length < shortText))
     .slice(0, limit)

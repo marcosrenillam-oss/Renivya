@@ -39,6 +39,14 @@ const DEVELOPMENT_TERMS = [
   'negociacion', 'negotiation', 'talks', 'investigacion', 'investigation', 'enquete', 'se espera', 'expected', 'proximos dias', 'coming days',
   'votacion', 'vote', 'juicio', 'trial', 'escalada', 'escalation', 'ofensiva', 'offensive', 'en curso', 'ongoing', 'continua', 'continues', 'plazo', 'deadline',
 ]
+// «Última hora» es un hecho que acaba de pasar, no un repaso, una guía o un reportaje.
+const FEATURE_TITLE = /^[¿?]|^(las?|los) \d+ |\b(balance|resumen|repaso|claves|guia|analisis|opinion|entrevista|reportaje|perfil|buenas noticias|lo mejor|los mejores|las mejores|en un 20\d\d|del ano|este ano|asi (es|sera|fue)|quien es|por que|como |year in|review|best of|how to|why |guide|explainer)/
+const EVENT_TITLE = /\b(ultima hora|urgente|breaking|en directo|terremoto|sismo|seismo|tsunami|erupcion|huracan|ciclon|tornado|dana|inundaci|incendio|explosion|atentado|tiroteo|ataqu|atac|bombarde|misil|invasion|golpe de estado|alto el fuego|tregua|muert|muere|mueren|fallec|victimas|herid|accidente|descarril|derrumbe|colapso|evacu|emergencia|alerta|secuestr|detenid|arrestad|dimit|dimision|destitu|aprueba|declara|condena|sentencia|earthquake|quake|hurricane|flood|wildfire|blast|explosion|attack|strike|shooting|missile|coup|ceasefire|killed|dies|dead|injured|crash|collapse|evacuat|arrested|resign|approves|ruling)/
+const fold = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+export function isUrgentHeadline(title) {
+  const t = fold(title)
+  return !FEATURE_TITLE.test(t) && EVENT_TITLE.test(t)
+}
 const BREAKING_TERMS = ['ultima hora', 'urgente', 'breaking', 'en directo', 'live', 'alerta', 'alert', 'derniere minute', 'urgent', 'agora']
 
 function countTerms(text, terms) {
@@ -97,7 +105,7 @@ export function computeScore(input) {
   const urgency = clamp(recency * 0.7 + Math.min(30, countTerms(text, BREAKING_TERMS) * 15))
   const breaking_score = round(clamp(0.4 * urgency + 0.35 * impact + 0.25 * reach))
   const ageH = hoursBetween(input.firstPublishedAt, now) ?? 99
-  const is_breaking = breaking_score >= 72 && ageH <= 6 && independent >= 2 && impact >= 60
+  const is_breaking = breaking_score >= 72 && ageH <= 6 && independent >= 2 && impact >= 60 && isUrgentHeadline(input.title ?? String(text).split('\n')[0])
 
   return { score: breakdown.final_score, breakdown, breaking_score, is_breaking, importance: round(mean([impact, magnitude, international])) }
 }

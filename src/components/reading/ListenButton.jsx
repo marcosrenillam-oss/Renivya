@@ -4,7 +4,7 @@ import { useI18n } from '@/lib/i18n/I18nContext'
 import { getCategoryLabel } from '@/lib/categories'
 import { sourceNames } from '@/components/front/storyText'
 import { buildNarration, storyAudioHash } from '@/lib/narration'
-import { narratorSupported, pause, play, playRecording, resume, stop, useNarrator } from '@/lib/narrator'
+import { leaveStory, narratorSupported, pause, play, playRecording, resume, stop, useNarrator } from '@/lib/narrator'
 import { loadVoiceLibrary, recordingFor } from '@/lib/voiceLibrary'
 import { haptic } from '@/lib/haptics'
 import { cn } from '@/lib/utils'
@@ -30,12 +30,13 @@ export default function ListenButton({ story, className }) {
     }
   }, [story.id, locale, storyAudioHash(story)]) // eslint-disable-line react-hooks/exhaustive-deps
   // Al salir de la noticia se calla.
-  useEffect(() => () => stop(), [story.id])
+  useEffect(() => () => leaveStory(story.id), [story.id])
   if (!rec && !narratorSupported()) return null
 
   const section = story.is_breaking ? t('story.breaking') : getCategoryLabel(story.category, t)
   const start = () => {
     haptic()
+    stop() // si sonaba la lista, se deja para escuchar esta
     if (rec) return playRecording(story.id, rec, { title: story.title, section })
     play(story.id, buildNarration(story, { locale, t, section, sources: sourceNames(story) }), locale)
   }

@@ -6,7 +6,9 @@ import { jaccard, tokenize } from './semantic.js'
 import { cleanHeadline } from './headline.js'
 import { stableSort, uniq } from './stats.js'
 
-const MAX_BODY_SENTENCES = 12
+const MAX_BODY_SENTENCES = 22
+// Ningún periódico aporta más que esto: se completa sumando medios, no copiando un artículo.
+const MAX_SENTENCES_PER_SOURCE = 14
 const JOURNALISTIC = new Set(['agency', 'newspaper', 'broadcast'])
 
 /** Orden editorial de los miembros: fiabilidad, extensión y antigüedad. */
@@ -171,7 +173,7 @@ export function buildEditorial({ members, analysis, category, countries = [], st
   for (const m of [lead, ...ranked.filter((x) => x !== lead && sameLang(x))]) {
     const para = []
     for (const sentence of sentencesOf(m)) {
-      if (total + para.length >= MAX_BODY_SENTENCES) break
+      if (para.length >= MAX_SENTENCES_PER_SOURCE || total + para.length >= MAX_BODY_SENTENCES) break
       const toks = new Set(tokenize(sentence))
       if (toks.size < 4) continue
       if (said.some((prev) => jaccard(prev, toks) >= 0.4)) continue

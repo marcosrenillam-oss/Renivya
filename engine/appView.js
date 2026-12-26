@@ -1,6 +1,7 @@
 // Versión ligera del snapshot para el móvil: solo lo que la app muestra.
 // El estado completo del motor (artículos, entidades, procedencia) queda en snapshot.json.
 import { EDITIONS } from './sourceCatalog.js'
+import { isUrgentHeadline } from './scoring.js'
 
 const APP_TOP = 320
 const APP_PER_COUNTRY = 25
@@ -23,7 +24,9 @@ export function appView(snapshot) {
   // edición tengan noticias aunque no estén entre las grandes del día.
   const now = new Date(snapshot.generated_at || Date.now()).getTime()
   const since = new Date(now - 4 * 86_400_000).toISOString()
-  const live = (e.Story || []).filter((s) => s.status !== 'archived' && (s.updated_date || s.published_at || '') >= since)
+  // La etiqueta de «Última hora» caduca a las 6 horas y solo vale para hechos, no para reportajes.
+  const urgent = (s) => Boolean(s.is_breaking) && isUrgentHeadline(s.title) && now - Date.parse(s.breaking_detected_at || s.published_at || 0) <= 6 * 3_600_000
+  const live = (e.Story || []).filter((s) => s.status !== 'archived' && (s.updated_date || s.published_at || '') >= since).map((s) => (s.is_breaking ? { ...s, is_breaking: urgent(s) } : s))
   const rank = (s) => {
     const hours = Math.max(0, (now - Date.parse(s.updated_date || s.published_at || 0)) / 3_600_000)
     return (s.renivya_score ?? 0) / (1 + hours / 36) + (s.is_breaking ? 12 : 0) + Math.min(s.source_count ?? 1, 6)

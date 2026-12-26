@@ -37,7 +37,7 @@ export function rankedVoices(locale) {
     .map((x) => x.v)
 }
 
-let state = { status: 'idle', mode: 'speech', storyId: null, segments: [], index: 0, rate: 1, voice: null, elapsed: 0, duration: 0 }
+let state = { status: 'idle', mode: 'speech', storyId: null, segments: [], index: 0, rate: 1, voice: null, elapsed: 0, duration: 0, queue: null }
 const listeners = new Set()
 const emit = (patch) => {
   state = { ...state, ...patch }
@@ -59,6 +59,8 @@ const write = (k, v) => {
 }
 
 let locale = 'es'
+let queue = null // «Las 5 de hoy»: noticias que suenan una detrás de otra
+let queueAt = 0
 let pauseTimer = 0
 let token = 0 // cada reproducción nueva invalida los finales pendientes de la anterior
 
@@ -71,7 +73,7 @@ function voiceFor() {
 function speakSegment(i) {
   const synth = window.speechSynthesis
   const seg = state.segments[i]
-  if (!seg) return stop()
+  if (!seg) return finish()
   emit({ index: i, status: 'playing' })
   highlight(seg.para)
   const my = ++token
@@ -103,7 +105,8 @@ function speakSegment(i) {
 
 function highlight(para) {
   document.querySelectorAll('[data-para].is-speaking').forEach((el) => el.classList.remove('is-speaking'))
-  if (para == null) return
+  // En una lista, solo se resalta si se está viendo la noticia que suena.
+  if (para == null || (queue && !window.location.pathname.endsWith(state.storyId))) return
   const el = document.querySelector(`[data-para="${para}"]`)
   if (!el) return
   el.classList.add('is-speaking')
@@ -168,12 +171,48 @@ export function playRecording(storyId, rec, meta = {}) {
     if (i !== state.index) highlight(state.segments[i]?.para)
     emit({ index: i, elapsed: audio.currentTime, duration: audio.duration || state.duration })
   }
-  audio.onended = () => stop()
-  audio.onerror = () => stop()
+  audio.onended = () => finish()
+  audio.onerror = () => finish()
   highlight(rec.segments[0]?.para)
   mediaSession(meta)
   const p = audio.play()
   if (p?.catch) p.catch(() => emit({ status: 'paused' }))
+}
+
+function startQueued() {
+  const item = queue[queueAt]
+  emit({ queue: { pos: queueAt + 1, total: queue.length, title: item.title } })
+  item.start()
+}
+
+/** Al acabar una noticia: la siguiente de la lista o, si no hay más, silencio. */
+function finish() {
+  if (queue && queueAt + 1 < queue.length) {
+    queueAt++
+    return startQueued()
+  }
+  stop()
+}
+export const nextStory = () => queue && finish()
+
+export function playQueue(items) {
+  if (!items.length) return
+  stop()
+  // iPhone solo deja sonar audio si el primero arranca con un toque: se prepara ahora aunque
+  // la primera noticia la lea la voz del dispositivo.
+  if (!items[0].recorded) {
+    if (!audio) audio = new Audio()
+    audio.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA='
+    audio.play()?.catch?.(() => {})
+  }
+  queue = items
+  queueAt = 0
+  startQueued()
+}
+
+/** Al salir de una noticia se calla, salvo que se esté escuchando la lista. */
+export function leaveStory(storyId) {
+  if (!queue && state.storyId === storyId) stop()
 }
 
 export function play(storyId, segments, loc) {
@@ -214,10 +253,12 @@ export function stop() {
   if (supported()) window.speechSynthesis.cancel()
   stopAudio()
   highlight(null)
-  emit({ status: 'idle', mode: 'speech', storyId: null, segments: [], index: 0, elapsed: 0, duration: 0 })
+  queue = null
+  emit({ queue: null, status: 'idle', mode: 'speech', storyId: null, segments: [], index: 0, elapsed: 0, duration: 0 })
 }
 
 export function skip(delta) {
+  if (delta > 0 && queue && state.index >= state.segments.length - 1) return finish()
   const i = Math.max(0, Math.min(state.segments.length - 1, state.index + delta))
   if (state.mode === 'audio') {
     if (!audio) return

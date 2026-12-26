@@ -72,7 +72,7 @@ function jsonLdObjects(html) {
   return out
 }
 
-const MAX_ARTICLE = 3200
+const MAX_ARTICLE = 6000
 
 /**
  * Texto del artículo: primero `articleBody` de los datos estructurados (lo publican casi todos

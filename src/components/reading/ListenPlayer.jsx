@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronsUpDown, Pause, Play, SkipBack, SkipForward, X } from 'lucide-react'
 import { useI18n } from '@/lib/i18n/I18nContext'
-import { cycleRate, cycleVoice, pause, rankedVoices, resume, skip, stop, useNarrator } from '@/lib/narrator'
+import { cycleRate, cycleVoice, nextStory, pause, rankedVoices, resume, skip, stop, useNarrator } from '@/lib/narrator'
 import { haptic } from '@/lib/haptics'
 
 const fmtRate = (r) => `${String(r).replace('.', ',')}×`
@@ -43,7 +43,10 @@ export default function ListenPlayer() {
             </div>
             <div className="flex items-center gap-1 py-1.5 pl-3 pr-1">
               <div className="min-w-0 flex-1">
-                <p className="kicker truncate text-destructive">{seg?.label}</p>
+                <p className="kicker truncate text-destructive">{n.queue ? t('brief.position', { pos: n.queue.pos, total: n.queue.total }) : seg?.label}</p>
+                {n.queue ? (
+                  <p className="truncate font-serif-text text-[13px] italic text-muted-foreground">{n.queue.title}</p>
+                ) : (
                 <button
                   type="button"
                   onClick={tap(cycleVoice)}
@@ -55,7 +58,13 @@ export default function ListenPlayer() {
                   <span className="truncate">{voiceName || t('read.listen')}</span>
                   {voices.length > 1 && <ChevronsUpDown className="h-3 w-3 shrink-0" aria-hidden="true" />}
                 </button>
+                )}
               </div>
+              {n.queue && n.queue.pos < n.queue.total && (
+                <button type="button" onClick={tap(nextStory)} className="h-11 shrink-0 px-1 text-[11px] font-bold uppercase tracking-[0.1em] text-destructive">
+                  {t('brief.next')}
+                </button>
+              )}
               <button type="button" onClick={tap(cycleRate)} aria-label={t('listen.speed')} className="h-11 min-w-[44px] px-1 text-[12px] font-bold tabular-nums">
                 {fmtRate(n.rate)}
               </button>

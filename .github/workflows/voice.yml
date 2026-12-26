@@ -33,6 +33,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg >/dev/null
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch
           pip install -q -r scripts/tts-requirements.txt
+          # Pieza de análisis que la voz no usa y que ya no es compatible con las versiones nuevas
+          # de torch: se cargaba sola al grabar en inglés y tumbaba toda la tanda.
+          pip uninstall -q -y spacy-curated-transformers curated-transformers
       - name: Grabaciones actuales
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,6 +58,8 @@ jobs:
           VOZ_EN_VOICE: ${{ vars.VOZ_EN_VOICE }}
           VOZ_SPEED: ${{ vars.VOZ_SPEED }}
       - name: Guardar las grabaciones
+        # También si la grabación falla a medias: lo ya grabado no se pierde.
+        if: ${{ !cancelled() && hashFiles('voz/manifest.json') != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

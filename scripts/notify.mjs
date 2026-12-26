@@ -18,13 +18,25 @@ export function readPushConfig(raw = process.env.RENIVYA_AVISOS) {
   }
 }
 
+/** ¿Es ahora una hora en la que el lector no quiere que suene el móvil? */
+export function inQuietHours({ quiet, tz } = {}, now = new Date()) {
+  if (!quiet || quiet.from === quiet.to) return false
+  let hour
+  try {
+    hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: tz || 'Europe/Madrid' }).format(now))
+  } catch {
+    return false
+  }
+  return quiet.from < quiet.to ? hour >= quiet.from && hour < quiet.to : hour >= quiet.from || hour < quiet.to
+}
+
 /** Historias que merecen aviso: urgentes, recientes, de la edición, en el idioma, no avisadas. */
-export function pickAlerts(stories, { edition = 'ES', locale = 'es', notified = new Set(), now = new Date() } = {}) {
+export function pickAlerts(stories, { edition = 'ES', locale = 'es', notified = new Set(), now = new Date(), off = [] } = {}) {
   const since = now.getTime() - FRESH_MINUTES * 60_000
   return stories
     .filter((s) => s.is_breaking && !s.is_demo && s.status !== 'archived' && !notified.has(s.id))
     .filter((s) => Date.parse(s.breaking_detected_at || s.updated_date || s.published_at || 0) >= since)
-    .filter((s) => storyInEdition(s, edition))
+    .filter((s) => storyInEdition(s, edition) && !off.includes(s.category))
     .map((s) => storyInLocale(s, locale))
     .filter(Boolean)
     .sort((a, b) => (b.renivya_score ?? 0) - (a.renivya_score ?? 0))
@@ -41,7 +53,11 @@ export async function sendAlerts(snapshot, { previousNotified = [], log = consol
     log('avisos: sin RENIVYA_AVISOS, se omite')
     return [...notified].slice(-500)
   }
-  const alerts = pickAlerts(snapshot.entities?.Story || [], { edition: cfg.edition, locale: cfg.locale, notified })
+  if (inQuietHours(cfg)) {
+    log('avisos: horas de silencio')
+    return [...notified].slice(-500)
+  }
+  const alerts = pickAlerts(snapshot.entities?.Story || [], { edition: cfg.edition, locale: cfg.locale, notified, off: cfg.off })
   if (!alerts.length) {
     log('avisos: ninguna última hora nueva')
     return [...notified].slice(-500)

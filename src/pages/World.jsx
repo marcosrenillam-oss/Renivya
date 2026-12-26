@@ -101,8 +101,8 @@ export default function World() {
           <FeedError onRetry={refetch} />
         </div>
       ) : (
-        <>
-          <div className="relative">
+        <div className="space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
+          <div className="relative lg:sticky lg:top-28">
             <Suspense fallback={<div className="skeleton mx-auto aspect-square w-[92%] rounded-full" />}>
               {hasWebgl ? (
                 <div id="world-globe" className="relative mx-auto aspect-square w-full max-w-[560px] scroll-mt-16">
@@ -121,6 +121,7 @@ export default function World() {
             </div>
           </div>
 
+          <div className="min-w-0 space-y-5">
           <div className="safe-x">
             <div className="no-scrollbar flex gap-5 overflow-x-auto border-t-[3px] border-double border-foreground">
               {[null, ...REGIONS.filter((r) => report.countries.some((c) => c.region === r))].map((r) => (
@@ -195,7 +196,8 @@ export default function World() {
               )}
             </motion.section>
           </AnimatePresence>
-        </>
+          </div>
+        </div>
       )}
     </div>
   )

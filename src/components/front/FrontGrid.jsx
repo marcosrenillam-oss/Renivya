@@ -51,10 +51,10 @@ function PhotoBlock({ story }) {
   const { t } = useI18n()
   const navigate = useNavigate()
   return (
-    <Link to={`/story/${story.id}`} onClick={(e) => openStory(e, navigate, story.id)} className="-mx-4 block border-t border-foreground pt-4 active:opacity-80">
-      <p className="kicker px-4 text-foreground">{t('home.photo')}</p>
+    <Link to={`/story/${story.id}`} onClick={(e) => openStory(e, navigate, story.id)} className="-mx-4 block lg:mx-0 border-t border-foreground pt-4 active:opacity-80">
+      <p className="kicker px-4 text-foreground lg:px-0">{t('home.photo')}</p>
       <StoryPhoto story={story} className="mt-2 aspect-[4/3] w-full object-cover [filter:grayscale(0.15)_contrast(1.06)]" />
-      <p className="px-4 pb-4 pt-2 font-display text-[20px] font-bold italic leading-snug">{story.title}</p>
+      <p className="px-4 pb-4 pt-2 lg:px-0 font-display text-[20px] font-bold italic leading-snug">{story.title}</p>
     </Link>
   )
 }
@@ -128,5 +128,6 @@ export default function FrontGrid({ stories }) {
   }
   // Los primeros bloques se pintan ya; el resto, al acercarse (desplazamiento fino en móviles).
   // «La imagen» sale a sangre (márgenes negativos) y no se envuelve: la contención la recortaría.
-  return <div>{blocks.map((b, i) => (i < 3 || String(b.key).startsWith('i') ? b : <div key={b.key} className="cv-auto">{b}</div>))}</div>
+  // En el ordenador, a tres columnas como una página de periódico (en el móvil, una debajo de otra).
+  return <div className="lg:grid lg:grid-cols-3 lg:items-start lg:gap-x-8">{blocks.map((b, i) => (i < 3 || String(b.key).startsWith('i') ? b : <div key={b.key} className="cv-auto">{b}</div>))}</div>
 }

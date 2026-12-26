@@ -21,14 +21,14 @@ export default function Greeting() {
     <motion.header initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="safe-x">
       <div className="rule-thick" />
       <p className="city-line">✦ Madrid ✦</p>
-      <h1 className="font-masthead py-1 text-center text-[clamp(52px,16vw,76px)] leading-[1.05] text-foreground">Renivya</h1>
+      <h1 className="font-masthead py-1 text-center text-[clamp(52px,16vw,76px)] leading-[1.05] text-foreground lg:text-[clamp(64px,12dvh,120px)] lg:leading-none">Renivya</h1>
       <div className="rule-double" />
       <div className="flex items-center justify-between gap-2 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/80">
         <span className="truncate first-letter:uppercase">{now.format(locale === 'es' ? 'dddd, D [de] MMMM [de] YYYY' : 'dddd, MMMM D, YYYY')}</span>
         <span className="shrink-0">{t('home.number', { n: issue })}</span>
       </div>
       <div className="rule-top" />
-      <p className="py-3 text-center font-serif-text text-[19px] italic text-foreground">
+      <p className="py-3 lg:py-1.5 text-center font-serif-text text-[19px] italic text-foreground">
         {t(greetingKey(now.hour()))}
         {name && `, ${name}`}
         <span className="not-italic text-muted-foreground"> · {t('home.edition', { country: getCountryName(user?.country || 'ES', locale) })}</span>

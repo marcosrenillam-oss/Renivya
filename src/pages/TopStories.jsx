@@ -69,7 +69,7 @@ export default function TopStories() {
         <EmptyEdition title={t('home.empty', { country, language: getLanguageName(locale, locale).toLowerCase() })} hint={t('home.emptyHint')} />
       ) : (
         <>
-          <div className="sticky top-[calc(env(safe-area-inset-top)+3.5rem)] z-30 bg-background">
+          <div className="sticky top-[calc(env(safe-area-inset-top)+3.5rem)] z-30 bg-background lg:top-[6.25rem]">
             <CategoryChips categories={groups.map(([k]) => k)} value={category} onChange={setCategory} />
             {subs.length > 0 && (
               <div className="safe-x">
@@ -89,7 +89,7 @@ export default function TopStories() {
             )}
           </div>
           <AnimatePresence mode="wait">
-            <motion.div key={`${category ?? 'all'}-${sub ?? ''}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className="safe-x space-y-8">
+            <motion.div key={`${category ?? 'all'}-${sub ?? ''}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className={cn('safe-x space-y-8', !selected && 'lg:grid lg:grid-cols-3 lg:items-start lg:gap-8 lg:space-y-0')}>
               {selected ? (
                 selected.length ? (
                   <div className="border-t-[3px] border-foreground">

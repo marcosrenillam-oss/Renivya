@@ -30,7 +30,7 @@ export default function Home() {
   }, [stories])
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:space-y-4">
       <Greeting />
       {isError ? (
         <div className="safe-x">

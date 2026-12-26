@@ -131,7 +131,7 @@ export default function FrontPageCarousel({ stories, edition }) {
     <div>
       <motion.div
         ref={wrapRef}
-        className="relative h-[min(134vw,570px)] w-full select-none overflow-hidden pb-2 pt-3"
+        className="relative h-[min(134vw,570px)] w-full select-none overflow-hidden pb-2 pt-3 lg:h-[clamp(420px,calc(100dvh-13rem),570px)]"
         style={{ perspective: 1200, touchAction: 'pan-y' }}
         onPanStart={() => {
           touch()

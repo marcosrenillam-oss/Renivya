@@ -218,7 +218,7 @@ export default function StoryDetail() {
           />
         </div>
 
-        <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
+        <aside className="space-y-8 lg:sticky lg:top-32 lg:self-start">
           <StoryMiniMap story={story} />
           <RelatedStories story={story} />
           <NextStory story={neighbors.next} />
